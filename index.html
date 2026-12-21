@@ -1,0 +1,1079 @@
+﻿<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Lean Training — PDCA &amp; RCA | PT Parkland World Indonesia 2</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Orbitron', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              bg: '#090605',
+              card: '#140c08',
+              orange: '#ff6b00',
+              amber: '#ff9d2e',
+              glow: '#ff4500',
+              emerald: '#10b981',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #090605;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    .cyber-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(255, 107, 0, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 107, 0, 0.08) 1px, transparent 1px);
+      transform: perspective(650px) rotateX(28deg);
+      transform-origin: center top;
+    }
+    .neon-orange {
+      border: 1px solid rgba(255, 107, 0, 0.4);
+      box-shadow: 0 0 24px rgba(255, 107, 0, 0.14), inset 0 0 18px rgba(255, 107, 0, 0.05);
+    }
+    .neon-orange:hover {
+      border-color: rgba(255, 157, 46, 0.9);
+      box-shadow: 0 0 32px rgba(255, 107, 0, 0.28), inset 0 0 20px rgba(255, 107, 0, 0.09);
+    }
+    .neon-text {
+      animation: neonPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes neonPulse {
+      0%, 100% {
+        color: #ff7b1c;
+        text-shadow:
+          0 0 8px rgba(223, 164, 122, 0.55),
+          0 0 22px rgba(255, 69, 0, 0.35),
+          0 0 42px rgba(235, 224, 217, 0.18);
+        opacity: 0.95;
+      }
+      50% {
+        color: #ffd08a;
+        text-shadow:
+          0 0 4px rgba(255, 107, 0, 0.35),
+          0 0 10px rgba(255, 69, 0, 0.18);
+        opacity: 0.48;
+      }
+    }
+    .card-3d {
+      background: linear-gradient(145deg, rgba(24, 14, 9, 0.92), rgba(11, 7, 5, 0.96));
+      backdrop-filter: blur(14px);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card-3d:hover {
+      transform: translateY(-2px);
+    }
+    .nav-btn.active {
+      background: linear-gradient(135deg, #ff6b00, #ff9d2e);
+      color: #090605;
+      box-shadow: 0 0 18px rgba(255, 107, 0, 0.55);
+      border-color: transparent;
+    }
+    @media print {
+      body * { visibility: hidden !important; }
+      #cert-print-area, #cert-print-area * { visibility: visible !important; }
+      #cert-print-area {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 297mm !important;
+        height: 210mm !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #090605; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #ff6b00, #ff9d2e); border-radius: 4px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-orange-500 selection:text-black">
+
+  <!-- Background Grid & Glow Orbs -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute inset-0 cyber-grid opacity-60"></div>
+    <div class="absolute -top-32 left-1/4 w-[520px] h-[520px] rounded-full bg-orange-600/20 blur-[130px]"></div>
+    <div class="absolute bottom-0 right-10 w-[440px] h-[440px] rounded-full bg-amber-500/15 blur-[130px]"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[100] hidden px-5 py-3 rounded-xl bg-orange-500 text-black font-bold text-sm shadow-[0_0_25px_rgba(255,107,0,0.6)]"></div>
+ 
+ <style>
+ .hero-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0; /* Jarak antar elemen di dalamnya dihilangkan */
+    margin-top: 0px;
+    margin-bottom: 0; /* Hapus jarak ke kalimat/badge di bawahnya */
+    padding-bottom: 0;
+    perspective: 400px;
+  }
+
+  .company-logo {
+    height: 110px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto; /* Hapus margin bawah logo */
+    transform-style: preserve-3d;
+    animation: arcOrbit 12s ease-in-out infinite;
+    filter: drop-shadow(0 8px 18px rgba(0, 168, 204, 0.25));
+  }
+
+  @keyframes arcOrbit {
+    0% { transform: rotateY(-18deg) rotateX(6deg) translateY(0px); }
+    25% { transform: rotateY(0deg) rotateX(-4deg) translateY(-6px); }
+    50% { transform: rotateY(18deg) rotateX(6deg) translateY(0px); }
+    75% { transform: rotateY(0deg) rotateX(10deg) translateY(4px); }
+    100% { transform: rotateY(-18deg) rotateX(6deg) translateY(0px); }
+  }
+</style>
+
+  <!-- LOGIN VIEW -->
+  <section id="login-view" class="relative z-10 min-h-screen flex items-center justify-center px-4 py-12">
+    <div class="w-full max-w-5xl space-y-8">
+      <div class="text-center space-y-3">
+        <div class="hero-header">
+  <img src="PARKLAND-trans.png" alt="Logo PT Parkland World Indonesia 2" class="company-logo">
+</div>
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/15 border border-orange-500/40 text-orange-300 font-mono text-xs uppercase tracking-widest">
+          <span class="w-2 h-2 rounded-full bg-orange-400 animate-ping"></span>
+          PT Parkland World Indonesia 2 • Digital Lean Training
+        </span>
+        <h1 class="font-display text-3xl sm:text-5xl font-black tracking-tight text-white">
+          <span class="neon-text">PDCA &amp; ROOT CAUSE ANALYSIS</span>
+        </h1>
+        <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
+          Platform pembelajaran interaktif Lean Manufacturing untuk Supervisor &amp; Tim Operasional. Lulus dengan nilai Post-Test ≥ 70 untuk mendapatkan Sertifikat Digital resmi.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Login Peserta -->
+        <div class="card-3d neon-orange rounded-3xl p-7 space-y-5">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-orange-500/20 border border-orange-400/50 flex items-center justify-center text-orange-400">
+              <i data-lucide="user-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-display text-lg font-bold text-white">Masuk Peserta</h2>
+              <p class="text-xs text-slate-400">Daftar / lanjutkan pelatihan dengan NIK &amp; Nama</p>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-mono text-orange-300 mb-1">NIK Karyawan</label>
+              <input id="login-nik" type="text" placeholder="Contoh: 20260012" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-orange-500/30 text-white text-sm focus:outline-none focus:border-orange-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-orange-300 mb-1">Nama Lengkap</label>
+              <input id="login-nama" type="text" placeholder="Contoh: Budi Santoso" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-orange-500/30 text-white text-sm focus:outline-none focus:border-orange-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-orange-300 mb-1">Departemen / Line</label>
+              <input id="login-dept" type="text" placeholder="Contoh: Assembling Cell 6" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-orange-500/30 text-white text-sm focus:outline-none focus:border-orange-400" />
+            </div>
+            <button onclick="loginPeserta()" class="w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-400 text-black font-display font-bold text-sm tracking-wide hover:opacity-95 shadow-[0_0_20px_rgba(255,107,0,0.45)] transition">
+              Mulai / Lanjutkan Training
+            </button>
+          </div>
+        </div>
+
+        <!-- Login Admin -->
+        <div class="card-3d neon-orange rounded-3xl p-7 space-y-5">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-display text-lg font-bold text-white">Masuk Admin</h2>
+              <p class="text-xs text-slate-400">Akses penuh semua menu, edit data &amp; konfirmasi sertifikat</p>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-mono text-amber-300 mb-1">Username Admin</label>
+              <input id="admin-user" type="text" placeholder="Username admin" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-amber-500/30 text-white text-sm focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-amber-300 mb-1">Password</label>
+              <input id="admin-pass" type="password" placeholder="Password admin" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-amber-500/30 text-white text-sm focus:outline-none focus:border-amber-400" />
+            </div>
+            <button onclick="loginAdmin()" class="w-full py-3 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-300 hover:bg-amber-400 hover:text-black font-display font-bold text-sm tracking-wide transition">
+              Masuk Panel Admin
+            </button>
+            <p class="text-[11px] font-mono text-slate-500 text-center pt-1">
+              Firebase Firestore Sync: <span id="fb-status-login" class="text-emerald-400">Terhubung</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP VIEW -->
+  <div id="app-view" class="hidden relative z-10 min-h-screen flex flex-col">
+    <!-- Top Navbar (Menu Praktek Form dihapus) -->
+    <header class="sticky top-0 z-40 bg-[#090605]/90 backdrop-blur-xl border-b border-orange-500/25">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-amber-400 text-black font-display font-black flex items-center justify-center shadow-[0_0_15px_rgba(255,107,0,0.5)]">
+            P
+          </div>
+          <div>
+            <div class="font-display text-sm font-bold text-white leading-none">LEAN <span class="neon-text">PDCA &amp; RCA</span></div>
+            <div id="user-badge" class="font-mono text-[11px] text-orange-300 mt-0.5">-</div>
+          </div>
+        </div>
+
+        <nav class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+          <button onclick="goTab('pretest')" data-tab="pretest" class="nav-btn px-3 py-1.5 rounded-lg border border-orange-500/30 text-slate-200 hover:border-orange-400 transition">1. Pre-Test</button>
+          <button onclick="goTab('materi')" data-tab="materi" class="nav-btn px-3 py-1.5 rounded-lg border border-orange-500/30 text-slate-200 hover:border-orange-400 transition">2. Materi &amp; Kasus</button>
+          <button onclick="goTab('posttest')" data-tab="posttest" class="nav-btn px-3 py-1.5 rounded-lg border border-orange-500/30 text-slate-200 hover:border-orange-400 transition">3. Post-Test</button>
+          <button onclick="goTab('leaderboard')" data-tab="leaderboard" class="nav-btn px-3 py-1.5 rounded-lg border border-orange-500/30 text-slate-200 hover:border-orange-400 transition">4. Leaderboard</button>
+          <button id="nav-admin-btn" onclick="goTab('admin')" data-tab="admin" class="hidden nav-btn px-3 py-1.5 rounded-lg border border-amber-400/50 text-amber-300 hover:bg-amber-400 hover:text-black transition">5. Data Peserta</button>
+          <button onclick="logout()" class="ml-1 px-3 py-1.5 rounded-lg bg-rose-500/15 border border-rose-400/40 text-rose-300 hover:bg-rose-500 hover:text-white transition">Keluar</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-6">
+
+      <!-- TAB 1: PRE-TEST -->
+      <section id="tab-pretest" class="tab-panel space-y-6">
+        <div class="card-3d neon-orange rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-orange-500/25 pb-4 mb-6">
+            <div>
+              <span class="font-mono text-xs text-orange-400 uppercase tracking-widest">Tahap 01 // Diagnostic Assessment</span>
+              <h2 class="font-display text-2xl font-black text-white mt-1">Pre-Test PDCA &amp; RCA (15 Soal)</h2>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1">Kerjakan 15 soal pilihan ganda berikut untuk mengukur pemahaman awal Anda sebelum membuka materi.</p>
+            </div>
+            <div id="pretest-score-badge" class="hidden px-4 py-2 rounded-xl bg-orange-500/20 border border-orange-400/50 font-mono text-sm font-bold text-orange-300"></div>
+          </div>
+
+          <div id="pretest-questions" class="space-y-4"></div>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <button onclick="submitQuiz('pretest')" class="px-6 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-400 text-black font-display font-bold text-sm shadow-[0_0_20px_rgba(255,107,0,0.45)] hover:opacity-95 transition">
+              Kirim Jawaban Pre-Test
+            </button>
+            <button id="btn-to-materi" onclick="goTab('materi')" class="hidden px-6 py-3 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-300 font-display font-bold text-sm hover:bg-emerald-400 hover:text-black transition">
+              Lanjut ke Materi &amp; Studi Kasus →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: MATERI & 3 STUDI KASUS LENGKAP -->
+      <section id="tab-materi" class="tab-panel hidden space-y-8">
+        <!-- Video Contoh -->
+        <div class="card-3d neon-orange rounded-3xl p-6 sm:p-8 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-mono text-xs text-orange-400 uppercase tracking-widest">Tahap 02 // Video &amp; Deep Dive</span>
+              <h2 class="font-display text-2xl font-black text-white mt-1">Video Pengantar PDCA &amp; Root Cause Analysis</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="custom-video-url" type="text" placeholder="Tempel link YouTube lain..." class="px-3 py-1.5 rounded-lg bg-black/60 border border-orange-500/30 text-xs text-white focus:outline-none focus:border-orange-400 w-56" />
+              <button onclick="loadMateriVideo()" class="px-3 py-1.5 rounded-lg bg-orange-500/20 border border-orange-400 text-orange-300 text-xs font-bold hover:bg-orange-400 hover:text-black">Muat</button>
+            </div>
+          </div>
+          <div class="w-full aspect-video rounded-2xl overflow-hidden border border-orange-500/40 bg-black">
+            <iframe id="materi-video-iframe" class="w-full h-full" src="https://www.youtube.com/embed/6fL1hV6j2vI" title="Video PDCA & RCA" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <!-- Kupas Tuntas PDCA & RCA -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="card-3d neon-orange rounded-3xl p-6 space-y-4">
+            <h3 class="font-display text-xl font-bold text-orange-400">PDCA Adalah...</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              <strong>PDCA (Plan–Do–Check–Act)</strong> adalah siklus perbaikan berkelanjutan (<em>Continuous Improvement</em>) sistematis berbasis data untuk mencegah defect terulang dan membakukan standar kerja terbaik.
+            </p>
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <div class="p-3 rounded-xl bg-black/50 border border-orange-500/30"><strong class="text-orange-400 font-display">1. PLAN:</strong> <span class="text-slate-300">Menemukan situasi masalah (Kolom1), Menentukan target/tujuan (Kolom2), Menentukan tema (Kolom3), Analis masalah (Kolom4), Menentukan tindakan pencegahan (Kolom5).</span></div>
+              <div class="p-3 rounded-xl bg-black/50 border border-amber-500/30"><strong class="text-amber-300 font-display">2. DO:</strong> <span class="text-slate-300">Melakukan Pilot/trial perbaikan yang dimasukan kedalam tabel rencana penerapan (Kolom6)</span></div>
+              <div class="p-3 rounded-xl bg-black/50 border border-cyan-500/30"><strong class="text-cyan-300 font-display">3. CHECK:</strong> <span class="text-slate-300">Tindak lanjut (Kolom7)</span></div>
+              <div class="p-3 rounded-xl bg-black/50 border border-emerald-500/30"><strong class="text-emerald-300 font-display">4. ACT:</strong> <span class="text-slate-300">Standarisasi dan Yokoten/Proliferasi ke line lain.</span></div>
+            </div>
+          </div>
+
+          <div class="card-3d neon-orange rounded-3xl p-6 space-y-4">
+            <h3 class="font-display text-xl font-bold text-amber-300">Alur RCA (Fishbone → Cek Lapangan → 5-Why)</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Setiap studi kasus di bawah ini menyusun <strong>Fishbone 5M+1E</strong>, mengambil <strong>3 potensi penyebab</strong> ke <strong>Tabel Cek Lapangan</strong>, lalu menetapkan <strong>1 potensi paling potensial</strong> sebagai titik awal <strong>5-Why Analysis</strong>.
+            </p>
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <div class="p-3 rounded-xl bg-black/50 border border-orange-500/30"><strong class="text-orange-400">Langkah 1:</strong> Petakan penyebab pada Fishbone (Man, Machine, Method, Material, Measurement, Environment).</div>
+              <div class="p-3 rounded-xl bg-black/50 border border-amber-500/30"><strong class="text-amber-300">Langkah 2:</strong> Uji 3 potensi penyebab di Tabel Cek Lapangan (fakta Gemba &amp; skor).</div>
+              <div class="p-3 rounded-xl bg-black/50 border border-emerald-500/30"><strong class="text-emerald-300">Langkah 3:</strong> Jalankan 5-Why dari potensi paling potensial → susun Containment &amp; Permanent Action.</div>
+            </div>
+          </div>
+        </div>
+        <style>
+  .case-image-box {
+    background-color: #0e0e11;
+    border: 1px solid #26262e;
+    border-radius: 16px;
+    padding: 20px;
+    max-width: 100%;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  .case-badge {
+    display: inline-block;
+    color: #f97316;
+    border: 1px solid rgba(249, 115, 22, 0.4);
+    background-color: rgba(249, 115, 22, 0.08);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .case-image-wrapper {
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #26262e;
+    background-color: #16161a;
+  }
+
+  .case-image-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+</style>
+
+<div class="case-image-box">
+  <span class="case-badge">formpdca</span>
+  <div class="case-image-wrapper">
+    <img src="formpdca.jpeg" alt="Gambar Studi Kasus 01 Assembling">
+  </div>
+</div>
+
+        <!-- Container 3 Studi Kasus Lengkap (di-render otomatis via JS) -->
+        <div id="case-studies-container" class="space-y-8"></div>
+
+        <div class="flex justify-end">
+          <button onclick="goTab('posttest')" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-400 text-black font-display font-bold text-sm shadow-[0_0_20px_rgba(255,107,0,0.45)] hover:opacity-95 transition">
+            Lanjut ke Post-Test (15 Soal) →
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 3: POST-TEST -->
+      <section id="tab-posttest" class="tab-panel hidden space-y-6">
+        <div class="card-3d neon-orange rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-orange-500/25 pb-4 mb-6">
+            <div>
+              <span class="font-mono text-xs text-emerald-400 uppercase tracking-widest">Tahap 03 // Final Evaluation</span>
+              <h2 class="font-display text-2xl font-black text-white mt-1">Post-Test PDCA &amp; RCA (15 Soal)</h2>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1">Batas lulus: <strong>≥ 70</strong>. Jika belum lulus, Anda dapat mengulang Post-Test. Nilai tes terakhir akan tampil di Leaderboard.</p>
+            </div>
+            <div id="posttest-score-badge" class="hidden px-4 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/50 font-mono text-sm font-bold text-emerald-300"></div>
+          </div>
+
+          <div id="posttest-questions" class="space-y-4"></div>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <button onclick="submitQuiz('posttest')" class="px-6 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-400 text-black font-display font-bold text-sm shadow-[0_0_20px_rgba(255,107,0,0.45)] hover:opacity-95 transition">
+              Kirim Jawaban Post-Test
+            </button>
+            <button onclick="resetPostTest()" class="px-5 py-3 rounded-xl bg-slate-900 border border-orange-500/30 text-orange-300 font-display font-bold text-xs hover:border-orange-400 transition">
+              Ulangi Post-Test
+            </button>
+            <button onclick="goTab('leaderboard')" class="px-6 py-3 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-300 font-display font-bold text-sm hover:bg-emerald-400 hover:text-black transition">
+              Lihat Leaderboard →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: LEADERBOARD -->
+      <section id="tab-leaderboard" class="tab-panel hidden space-y-6">
+        <div class="card-3d neon-orange rounded-3xl p-6 sm:p-8 space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="font-mono text-xs text-orange-400 uppercase tracking-widest">Tahap 04 // Ranking &amp; Certificates</span>
+              <h2 class="font-display text-2xl font-black text-white mt-1">Leaderboard Peserta</h2>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1">Filter berdasarkan NIK untuk melihat ranking, nilai Pre-Test, Post-Test terakhir, status kelulusan, dan sertifikat Anda.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="filter-nik" oninput="renderLeaderboard()" type="text" placeholder="Cari / Filter NIK..." class="px-4 py-2 rounded-xl bg-black/70 border border-orange-500/40 text-sm text-white focus:outline-none focus:border-orange-400 w-56" />
+              <button onclick="loadAllUsers()" class="p-2.5 rounded-xl bg-orange-500/20 border border-orange-400/50 text-orange-300 hover:bg-orange-400 hover:text-black transition" title="Refresh Data">
+                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border border-orange-500/30">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-orange-950/60 text-orange-300 font-display uppercase text-xs">
+                <tr>
+                  <th class="p-3.5">Rank</th>
+                  <th class="p-3.5">NIK</th>
+                  <th class="p-3.5">Nama Peserta</th>
+                  <th class="p-3.5 text-center">Pre-Test</th>
+                  <th class="p-3.5 text-center">Post-Test</th>
+                  <th class="p-3.5 text-center">Status</th>
+                  <th class="p-3.5 text-center">Sertifikat</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-tbody" class="divide-y divide-slate-800 bg-black/50"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: ADMIN DATA PESERTA -->
+      <section id="tab-admin" class="tab-panel hidden space-y-6">
+        <div class="card-3d neon-orange rounded-3xl p-6 sm:p-8 space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="font-mono text-xs text-amber-300 uppercase tracking-widest">Admin Console // Full Control</span>
+              <h2 class="font-display text-2xl font-black text-white mt-1">Data Peserta &amp; Konfirmasi Sertifikat</h2>
+              <p class="text-xs text-slate-300 mt-1">Setiap kolom dapat diedit langsung atau dihapus. Klik <strong>Simpan Perubahan</strong> di atas tabel untuk menyimpan ke Firebase Firestore.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="saveAdminChanges()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-400 text-black font-display font-bold text-xs shadow-[0_0_20px_rgba(255,107,0,0.45)] hover:opacity-95 transition">
+                Simpan Perubahan
+              </button>
+              <button onclick="loadAllUsers()" class="px-4 py-2.5 rounded-xl bg-slate-900 border border-orange-500/30 text-orange-300 font-display font-bold text-xs hover:border-orange-400 transition">
+                Muat Ulang
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border border-amber-500/40">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-amber-950/50 text-amber-300 font-display uppercase text-xs">
+                <tr>
+                  <th class="p-3">No</th>
+                  <th class="p-3">Nama</th>
+                  <th class="p-3">NIK</th>
+                  <th class="p-3">Nilai Pre-Test</th>
+                  <th class="p-3">Nilai Post-Test</th>
+                  <th class="p-3">Status Lulus</th>
+                  <th class="p-3">Konfirmasi Sertifikat</th>
+                  <th class="p-3 text-center">Hapus</th>
+                </tr>
+              </thead>
+              <tbody id="admin-tbody" class="divide-y divide-slate-800 bg-black/50"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL SERTIFIKAT A4 LANDSCAPE -->
+  <div id="cert-modal" class="fixed inset-0 z-[90] hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-5xl space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="font-display text-sm font-bold text-orange-300">Preview Sertifikat Digital (A4 Landscape)</span>
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-400 text-black font-display font-bold text-xs">
+            Download / Print PDF (A4)
+          </button>
+          <button onclick="closeCertModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-white font-display font-bold text-xs">Tutup</button>
+        </div>
+      </div>
+
+      <div id="cert-print-area" class="relative w-full aspect-[297/210] rounded-2xl overflow-hidden bg-gradient-to-br from-[#0e0805] via-[#1c0f08] to-[#090605] border-4 border-orange-500 p-8 sm:p-12 flex flex-col justify-between shadow-[0_0_50px_rgba(255,107,0,0.35)]">
+        <div class="absolute inset-3 border border-amber-400/40 rounded-xl pointer-events-none"></div>
+        <div class="flex items-start justify-between">
+          <div>
+            <div class="font-display text-lg sm:text-2xl font-black text-orange-400 tracking-widest">PT PARKLAND WORLD INDONESIA 2</div>
+            <div class="font-mono text-[10px] sm:text-xs text-slate-300 tracking-widest uppercase">Digital Lean Training &amp; Operational Excellence</div>
+          </div>
+          <div class="px-3 py-1 rounded-full bg-orange-500/20 border border-orange-400 font-mono text-[10px] sm:text-xs text-orange-300 font-bold">
+            VERIFIED CERTIFICATE
+          </div>
+        </div>
+
+        <div class="text-center space-y-2 sm:space-y-4 my-auto">
+          <div class="font-mono text-xs sm:text-sm text-amber-300 tracking-[0.25em] uppercase">Sertifikat Penyelesaian</div>
+          <h2 class="font-display text-2xl sm:text-5xl font-black text-white neon-text">PDCA &amp; ROOT CAUSE ANALYSIS</h2>
+          <p class="text-xs sm:text-sm text-slate-300">Dengan ini menyatakan bahwa:</p>
+          <div id="cert-name" class="font-display text-xl sm:text-4xl font-extrabold text-orange-400 underline decoration-amber-400/60 underline-offset-8">-</div>
+          <div class="font-mono text-xs sm:text-sm text-slate-300">
+            NIK: <span id="cert-nik" class="text-white font-bold">-</span> • Nilai Post-Test: <span id="cert-score" class="text-emerald-400 font-bold">-</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-400 max-w-2xl mx-auto">
+            Telah menyelesaikan seluruh modul pelatihan digital Problem Solving (PDCA) &amp; Root Cause Analysis (RCA) serta dinyatakan <strong>LULUS</strong> sesuai standar kompetensi Digital Lean Training PT Parkland World Indonesia 2.
+          </p>
+        </div>
+
+        <div class="flex items-end justify-between gap-6 pt-4">
+          <div class="text-center">
+            <div class="font-display italic text-orange-300 text-sm sm:text-lg mb-1">Lean Training Mgr.</div>
+            <div class="w-40 sm:w-52 h-[1px] bg-orange-400/70 mx-auto mb-1"></div>
+            <div class="font-bold text-white text-xs sm:text-sm">Lean Training Manager</div>
+            <div class="font-mono text-[10px] text-slate-400">Digital Signature • PWI2</div>
+          </div>
+          <div class="text-center font-mono text-[10px] text-slate-400">
+            <div>Tanggal Terbit</div>
+            <div id="cert-date" class="text-amber-300 font-bold text-xs">-</div>
+          </div>
+          <div class="text-center">
+            <div class="font-display italic text-amber-300 text-sm sm:text-lg mb-1">PWI2 Management</div>
+            <div class="w-40 sm:w-52 h-[1px] bg-amber-400/70 mx-auto mb-1"></div>
+            <div class="font-bold text-white text-xs sm:text-sm">Management PWI2</div>
+            <div class="font-mono text-[10px] text-slate-400">Authorized Approval • PWI2</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase + App Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, doc, getDocs, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD9G0ewugn-vzhCu9i1LbLG2MNiZyUnvTM",
+      authDomain: "lean-training.firebaseapp.com",
+      projectId: "lean-training",
+      storageBucket: "lean-training.firebasestorage.app",
+      messagingSenderId: "271427884093",
+      appId: "1:271427884093:web:f42d4bd0519f3436cd8654",
+      measurementId: "G-HM4VSY4KQN"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const COL_NAME = "lean_pdca_participants";
+
+    const QUESTIONS = [
+      { q: "Apa kepanjangan dari PDCA dalam Lean Manufacturing?", a: ["Plan, Do, Check, Act", "Process, Data, Control, Audit", "Plan, Design, Create, Analyze", "Prepare, Deliver, Check, Approve"], c: 0 },
+      { q: "Tujuan utama dari metode Root Cause Analysis (RCA) adalah...", a: ["Menyalahkan operator yang melakukan kesalahan", "Menemukan akar penyebab paling mendasar agar masalah tidak terulang", "Menambah jumlah dokumen inspeksi", "Mempercepat waktu istirahat operator"], c: 1 },
+      { q: "Pada tahap PDCA manakah aktivitas Gemba dan penetapan target dilakukan?", a: ["Do", "Check", "Plan", "Act"], c: 2 },
+      { q: "Apa fungsi utama Diagram Fishbone (Ishikawa)?", a: ["Menghitung total gaji karyawan", "Mengelompokkan kemungkinan penyebab masalah ke dalam kategori 6M", "Mengatur jadwal shift pabrik", "Membuat sertifikat pelatihan"], c: 1 },
+      { q: "Dalam metode 6M Fishbone, huruf 'M' yang berarti prosedur kerja adalah...", a: ["Man", "Machine", "Method", "Material"], c: 2 },
+      { q: "Teknik bertanya 'Mengapa?' secara berulang hingga menemukan akar masalah disebut...", a: ["5S", "5-Why Analysis", "OEE", "Kanban"], c: 1 },
+      { q: "Apa perbedaan utama solusi jangka pendek (Containment) dan jangka panjang?", a: ["Jangka pendek menghentikan defect sementara, jangka panjang menghilangkan akar masalah", "Tidak ada perbedaan", "Jangka pendek lebih mahal daripada jangka panjang", "Jangka panjang hanya untuk masalah kecil"], c: 0 },
+      { q: "Pada tahap Check dalam PDCA, apa yang harus dilakukan?", a: ["Langsung menutup proyek tanpa data", "Membandingkan data hasil uji coba (After) terhadap target & kondisi awal (Before)", "Menghapus SOP lama", "Mengganti seluruh mesin"], c: 1 },
+      { q: "Tindakan membakukan solusi yang berhasil ke dalam SOP dan menyebarkannya ke line lain disebut tahap...", a: ["Plan", "Do", "Check", "Act (Standardization & Yokoten)"], c: 3 },
+      { q: "Pada kasus Bonding Sepatu Assembling Cell 6 (12 pasang), tindakan sortir & rework 100% termasuk...", a: ["Solusi Jangka Pendek (Containment)", "Solusi Jangka Panjang", "Akar Masalah", "Audit Eksternal"], c: 0 },
+      { q: "Jika hasil tahap Check menunjukkan target perbaikan belum tercapai, langkah selanjutnya adalah...", a: ["Langsung membuat SOP baru", "Kembali ke tahap Plan untuk analisis ulang akar masalah", "Mengabaikan masalah tersebut", "Menghentikan produksi selamanya"], c: 1 },
+      { q: "Mengapa turun ke lokasi kejadian (Gemba) sangat penting dalam PDCA?", a: ["Untuk melihat fakta & data aktual di lapangan secara langsung", "Hanya untuk formalitas", "Agar bisa menebak penyebab dari ruang rapat", "Mengurangi biaya listrik"], c: 0 },
+      { q: "Berapa standar nilai minimal kelulusan Post-Test pada pelatihan Lean Digital ini?", a: ["50", "60", "70", "90"], c: 2 },
+      { q: "Pemasangan alarm buzzer pada oven aktivasi lem jika suhu di bawah 60°C merupakan contoh...", a: ["Solusi Jangka Panjang / Poka-Yoke", "Gejala masalah", "Solusi sementara", "Pemborosan (Waste)"], c: 0 },
+      { q: "Manakah yang termasuk kategori 6M dalam Fishbone Diagram?", a: ["Man, Machine, Method, Material, Measurement, Environment", "Money, Market, Media, Music, Map, Menu", "Move, Make, Mix, Mark, Measure, Manage", "Minute, Meter, Mile, Mass, Mode, Mean"], c: 0 }
+    ];
+
+    const CASE_STUDIES = [
+      {
+        badge: "STUDI KASUS 01 • ASSEMBLING",
+        title: "Defect Bonding Sepatu Assembling Cell 6 — 12 Pasang",
+        effect: "Bonding Cell 6 (12 Pasang)",
+        pdca: {
+          plan: "12 pasang sepatu open bonding (toe & heel) di Cell 6. Target: 0 defect dalam 3 hari.",
+          do: "Kalibrasi chamber priming (60–65°C), ganti kuas keras, pilot 50 pasang.",
+          check: "Peel test ≥ 3.5 kg/cm; defect turun dari 12 → 0 pasang pada batch pilot.",
+          act: "Update SOP Cell 6, jadwal kalibrasi PM mingguan, & Yokoten ke Cell 1–5."
+        },
+        fishbone: {
+          man: ["Cek suhu lupa", "Kuas tidak diganti", "SOP kurang jelas"],
+          machine: ["Thermostat geser", "Tekanan press turun", "Elemen aus"],
+          method: ["PM suhu belum ada", "Urutan terlewat", "Peel test jarang"],
+          material: ["Primer lewat pot-life", "Sol berminyak", "Chemical expired"],
+          measure: ["Termometer belum kal", "Log tidak dicek", "Alat uji aus"],
+          env: ["Suhu ruang naik", "Angin dekat oven", "Debu sol"]
+        },
+        fieldChecks: [
+          { id: "P1", pot: "Thermostat sensor chamber bergeser (Machine)", fakta: "Hasil IR thermometer 48°C saat panel 62°C", status: "PALING POTENSIAL", top: true },
+          { id: "P2", pot: "Kuas lem mengeras (Man/Method)", fakta: "Hanya terjadi pada 2 dari 12 pasang", status: "Sekunder", top: false },
+          { id: "P3", pot: "Debu pada permukaan sol (Environment)", fakta: "Sudah dibersihkan pada station sebelumnya", status: "Terkendali", top: false }
+        ],
+        fiveWhy: [
+          "Mengapa 12 pasang sepatu open bonding? → Suhu aktivasi lem hanya 48°C (standar 60–65°C).",
+          "Mengapa suhu aktivasi 48°C? → Thermostat sensor oven bergeser akurasinya.",
+          "Mengapa thermostat bergeser tidak terdeteksi? → Tidak ada kalibrasi rutin & alarm suhu.",
+          "Mengapa tidak ada kalibrasi rutin? → Jadwal PM belum mencakup cek sensor suhu chamber.",
+          "Root Cause: Checklist PM (Preventive Maintenance) belum memuat verifikasi suhu chamber."
+        ],
+        shortAct: "Karantina & rework 12 pasang Cell 6; cek suhu manual tiap 1 jam dengan IR thermometer.",
+        longAct: "Memasukan verifikasi suhu chamber ke checklist PM, Pasang alarm buzzer < 60°C, & tambah kalibrasi PM mingguan."
+      },
+      {
+        badge: "STUDI KASUS 02 • SEWING",
+        title: "Reject Jahit N Logo Tidak Konsisten — Area Sewing",
+        effect: "Reject Jahit N Logo (Sewing)",
+        pdca: {
+          plan: "Reject jahitan N logo tidak konsisten (miring/loncat) di area Sewing. Target: < 0.5%.",
+          do: "Set ulang jig/template N logo, ganti jarum & tension benang, training operator.",
+          check: "Reject turun dari 3.8% → 0.2% pada 400 pasang inspeksi QC.",
+          act: "Bakukan locking screw jig, foto standar QC, & audit harian awal shift."
+        },
+        fishbone: {
+          man: ["Posisi tangan beda", "Lupa cek tension", "Ganti shift cepat"],
+          machine: ["Jig longgar", "Jarum tumpul", "Feed dog aus"],
+          method: ["Locking screw belum baku", "Urutan marking skip", "Cek awal telat"],
+          material: ["Benang berbulu", "Upper licin", "Interlining tipis"],
+          measure: ["Gauge jig pudar", "Tidak ada overlay", "QC telat"],
+          env: ["Getaran meja", "Cahaya redup", "Area sempit"]
+        },
+        fieldChecks: [
+          { id: "P1", pot: "Jig/template N logo longgar (Machine)", fakta: "Baut pengunci bergeser 2 mm saat vibrasi", status: "PALING POTENSIAL", top: true },
+          { id: "P2", pot: "Jarum jahit sedikit tumpul (Machine)", fakta: "Sudah diganti namun reject masih muncul", status: "Sekunder", top: false },
+          { id: "P3", pot: "Cahaya lampu meja redup (Environment)", fakta: "Berpengaruh minor pada inspeksi akhir", status: "Terkendali", top: false }
+        ],
+        fiveWhy: [
+          "Mengapa jahitan N logo tidak konsisten? → Posisi logo bergeser 2 mm dari garis batas.",
+          "Mengapa posisi bergeser? → Jig/template N logo tidak terkunci rapat saat menjahit.",
+          "Mengapa jig tidak terkunci rapat? → Baut pengunci kendur akibat getaran mesin.",
+          "Mengapa baut kendur berulang? → Tidak memakai ring pengunci (lock washer) & tanda cat.",
+          "Root Cause: Standar pemasangan jig belum mewajibkan lock washer & witness mark."
+        ],
+        shortAct: "Sortir & rework jahitan N logo; pasang klem sementara dan cek tiap 25 pasang.",
+        longAct: "Pasang lock washer + witness mark cat pada jig, serta wajibkan torque check awal shift."
+      },
+      {
+        badge: "STUDI KASUS 03 • CUTTING",
+        title: "Pairing Komponen Tip Tidak Sama Warna — Area Cutting",
+        effect: "Mismatch Warna Tip (Cutting)",
+        pdca: {
+          plan: "Pairing komponen tip kiri-kanan beda shade warna di Cutting. Target: 0 mismatch.",
+          do: "Pisahkan roll per dye-lot, pasang label warna di bin/troli, cek shade sebelum cut.",
+          check: "Mismatch turun dari 9 pasang → 0 pasang pada 3 hari produksi.",
+          act: "Wajibkan lot-matching card & pembatas fisik antar dye-lot di rak Cutting."
+        },
+        fishbone: {
+          man: ["Ambil beda roll", "Lupa cek lot", "Transfer tergesa"],
+          machine: ["Pisau cutting geser", "Plotter label off", "Konveyor penuh"],
+          method: ["Lot card opsional", "Bin tidak bersekat", "Handover lisan"],
+          material: ["Beda dye-lot roll", "Stiker lepas", "Kain melar"],
+          measure: ["Light box jarang", "Kode lot kecil", "Rekap manual"],
+          env: ["Penerangan kurang", "Rak berdekatan", "Label buram"]
+        },
+        fieldChecks: [
+          { id: "P1", pot: "Beda dye-lot tercampur di rak (Material/Method)", fakta: "2 roll beda lot berada di 1 bin tanpa sekat", status: "PALING POTENSIAL", top: true },
+          { id: "P2", pot: "Penerangan kurang (Environment)", fakta: "Warna tetap terlihat beda", status: "Sekunder", top: false },
+          { id: "P3", pot: "Label kode lot kecil (Measurement)", fakta: "Memperlambat baca, bukan pemicu utama", status: "Terkendali", top: false }
+        ],
+        fiveWhy: [
+          "Mengapa pairing tip beda warna? → Komponen kiri dan kanan berasal dari dye-lot berbeda.",
+          "Mengapa dye-lot berbeda terpasang? → Operator mengambil tumpukan dari bin yang sama.",
+          "Mengapa bin tercampur? → Roll sisa dari shift sebelumnya diletakkan tanpa pemisahan.",
+          "Mengapa tidak ada pemisahan? → Tidak ada sekat fisik & kartu lot wajib per tumpukan.",
+          "Root Cause: Sistem material handling Cutting belum menerapkan lot-lock & sekat bin."
+        ],
+        shortAct: "100% re-pairing & karantina batch tip; pisahkan tumpukan kiri-kanan dengan tag warna.",
+        longAct: "Terapkan sekat bin permanen, Lot-Matching Card wajib scan/cek, & audit shade per roll."
+      }
+    ];
+
+    function buildFishboneSvg(c) {
+      const topCats = [
+        { key: "man", label: "MAN", x: 195 },
+        { key: "machine", label: "MACHINE", x: 455 },
+        { key: "method", label: "METHOD", x: 715 }
+      ];
+      const botCats = [
+        { key: "material", label: "MATERIAL", x: 195 },
+        { key: "measure", label: "MEASURE", x: 455 },
+        { key: "env", label: "ENV", x: 715 }
+      ];
+
+      let svg = `
+        <line x1="50" y1="220" x2="855" y2="220" stroke="#ff7b1c" stroke-width="4" stroke-linecap="round" />
+        <polygon points="855,194 855,246 1055,220" fill="#ff6b00" fill-opacity="0.2" stroke="#ff9d2e" stroke-width="2" />
+        <text x="876" y="224" fill="#fff" font-size="12" font-weight="bold" font-family="Plus Jakarta Sans">${c.effect}</text>
+      `;
+
+      topCats.forEach(cat => {
+        const items = c.fishbone[cat.key];
+        svg += `<line x1="${cat.x - 45}" y1="62" x2="${cat.x + 25}" y2="220" stroke="#ff9d2e" stroke-width="2.5" />`;
+        svg += `<rect x="${cat.x - 102}" y="26" width="114" height="28" rx="7" fill="#1b1009" stroke="#ff6b00" />`;
+        svg += `<text x="${cat.x - 45}" y="44" text-anchor="middle" fill="#ff9d2e" font-size="10.5" font-weight="bold" font-family="Orbitron">${cat.label}</text>`;
+        items.forEach((txt, i) => {
+          const y = 96 + i * 38;
+          const xLine = cat.x - 45 + (y - 62) * (70 / 158);
+          svg += `<line x1="${xLine - 115}" y1="${y}" x2="${xLine}" y2="${y}" stroke="#64748b" stroke-width="1.3" />`;
+          svg += `<text x="${xLine - 115}" y="${y - 5}" fill="#e2e8f0" font-size="10" font-family="Plus Jakarta Sans">${i + 1}. ${txt}</text>`;
+        });
+      });
+
+      botCats.forEach(cat => {
+        const items = c.fishbone[cat.key];
+        svg += `<line x1="${cat.x - 45}" y1="378" x2="${cat.x + 25}" y2="220" stroke="#ff9d2e" stroke-width="2.5" />`;
+        svg += `<rect x="${cat.x - 102}" y="386" width="114" height="28" rx="7" fill="#1b1009" stroke="#ff6b00" />`;
+        svg += `<text x="${cat.x - 45}" y="404" text-anchor="middle" fill="#ff9d2e" font-size="10.5" font-weight="bold" font-family="Orbitron">${cat.label}</text>`;
+        items.forEach((txt, i) => {
+          const y = 264 + i * 38;
+          const xLine = cat.x + 25 - (y - 220) * (70 / 158);
+          svg += `<line x1="${xLine - 115}" y1="${y}" x2="${xLine}" y2="${y}" stroke="#64748b" stroke-width="1.3" />`;
+          svg += `<text x="${xLine - 115}" y="${y - 5}" fill="#e2e8f0" font-size="10" font-family="Plus Jakarta Sans">${i + 1}. ${txt}</text>`;
+        });
+      });
+
+      return `<svg viewBox="0 0 1070 435" class="w-full min-w-[740px] h-auto">${svg}</svg>`;
+    }
+
+    function renderCaseStudies() {
+      const wrap = document.getElementById("case-studies-container");
+      wrap.innerHTML = CASE_STUDIES.map(c => `
+        <div class="card-3d neon-orange rounded-3xl p-6 sm:p-8 space-y-6">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-orange-500/20 border border-orange-400/50 text-orange-300 font-mono text-xs font-bold">${c.badge}</span>
+            <h3 class="font-display text-2xl font-black text-white mt-2">${c.title}</h3>
+          </div>
+
+          <!-- Ringkasan PDCA -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs sm:text-sm">
+            <div class="p-4 rounded-2xl bg-black/60 border border-orange-500/35">
+              <div class="font-display font-bold text-orange-400 mb-1">PLAN</div>
+              <p class="text-slate-300">${c.pdca.plan}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-black/60 border border-amber-500/35">
+              <div class="font-display font-bold text-amber-300 mb-1">DO</div>
+              <p class="text-slate-300">${c.pdca.do}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-black/60 border border-cyan-500/35">
+              <div class="font-display font-bold text-cyan-300 mb-1">CHECK</div>
+              <p class="text-slate-300">${c.pdca.check}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-black/60 border border-emerald-500/35">
+              <div class="font-display font-bold text-emerald-300 mb-1">ACT</div>
+              <p class="text-slate-300">${c.pdca.act}</p>
+            </div>
+          </div>
+
+          <!-- Fishbone SVG -->
+          <div class="space-y-2">
+            <h4 class="font-display text-sm font-bold text-orange-300 uppercase tracking-wider">Diagram Fishbone (6M)</h4>
+            <div class="rounded-2xl bg-black/75 border border-orange-500/30 p-3 overflow-x-auto">
+              ${buildFishboneSvg(c)}
+            </div>
+          </div>
+
+          <!-- Tabel Cek Lapangan (3 Potensi Penyebab) -->
+          <div class="space-y-2">
+            <h4 class="font-display text-sm font-bold text-amber-300 uppercase tracking-wider">Tabel Cek Lapangan (3 Potensi Penyebab → Awal 5-Why)</h4>
+            <div class="overflow-x-auto rounded-2xl border border-orange-500/30">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-orange-950/60 text-orange-300 font-display uppercase text-[11px]">
+                  <tr>
+                    <th class="p-3">Kode</th>
+                    <th class="p-3">Potensi Penyebab</th>
+                    <th class="p-3">Hasil Cek Lapangan (Gemba)</th>
+                    <th class="p-3 text-center">Seleksi 5-Why</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800 bg-black/55">
+                  ${c.fieldChecks.map(fc => `
+                    <tr class="${fc.top ? "bg-orange-500/10" : ""}">
+                      <td class="p-3 font-mono font-bold text-orange-400">${fc.id}</td>
+                      <td class="p-3 font-semibold text-white">${fc.pot}</td>
+                      <td class="p-3 text-slate-300">${fc.fakta}</td>
+                      <td class="p-3 text-center">
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${fc.top ? "bg-orange-500 text-black" : "bg-slate-800 text-slate-300"}">
+                          ${fc.status}
+                        </span>
+                      </td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 5-Why + Solusi -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 text-xs sm:text-sm">
+            <div class="p-5 rounded-2xl bg-black/60 border border-orange-500/30 space-y-2">
+              <h4 class="font-display font-bold text-orange-400">5-Why Analysis (Mulai dari Potensi Paling Potensial)</h4>
+              <ol class="list-decimal pl-5 space-y-1.5 text-slate-300">
+                ${c.fiveWhy.map(w => `<li>${w}</li>`).join("")}
+              </ol>
+            </div>
+            <div class="p-5 rounded-2xl bg-black/60 border border-emerald-500/30 space-y-3">
+              <h4 class="font-display font-bold text-emerald-300">Penyelesaian Jangka Pendek &amp; Jangka Panjang</h4>
+              <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30">
+                <strong class="text-amber-300 block">Jangka Pendek (Containment):</strong>
+                <span class="text-slate-300">${c.shortAct}</span>
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-400/30">
+                <strong class="text-emerald-300 block">Jangka Panjang (Permanent Action):</strong>
+                <span class="text-slate-300">${c.longAct}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    let currentUser = null;
+    let allUsers = [];
+    let pendingDeletes = [];
+
+    window.showToast = function (msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 2800);
+    };
+
+    function renderQuiz(containerId, prefix) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = QUESTIONS.map((item, i) => `
+        <div class="p-4 rounded-2xl bg-black/55 border border-orange-500/25 space-y-2.5">
+          <div class="text-sm font-semibold text-white"><span class="text-orange-400 font-mono">${i + 1}.</span> ${item.q}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${item.a.map((opt, j) => `
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-orange-400 cursor-pointer text-xs sm:text-sm text-slate-300">
+                <input type="radio" name="${prefix}_q${i}" value="${j}" class="mt-0.5 accent-orange-500" />
+                <span>${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.loginPeserta = async function () {
+      const nik = document.getElementById("login-nik").value.trim();
+      const nama = document.getElementById("login-nama").value.trim();
+      const dept = document.getElementById("login-dept").value.trim() || "Operasional";
+      if (!nik || !nama) { showToast("NIK dan Nama Lengkap wajib diisi!"); return; }
+
+      currentUser = { nik, nama, dept, role: "user", preScore: null, postScore: null, confirmed: false, updatedAt: new Date().toISOString() };
+      try {
+        await loadAllUsers();
+        const existing = allUsers.find(u => String(u.nik) === String(nik));
+        if (existing) currentUser = { ...existing, nama, dept, role: "user" };
+        await setDoc(doc(db, COL_NAME, nik), {
+          nik: currentUser.nik, nama: currentUser.nama, dept: currentUser.dept,
+          preScore: currentUser.preScore, postScore: currentUser.postScore,
+          confirmed: !!currentUser.confirmed, updatedAt: new Date().toISOString()
+        }, { merge: true });
+      } catch (e) { console.warn(e); }
+      enterApp();
+    };
+
+    window.loginAdmin = async function () {
+      const u = document.getElementById("admin-user").value.trim();
+      const p = document.getElementById("admin-pass").value.trim();
+      if (u === "Leanparkland" && p === "13579") {
+        currentUser = { nik: "ADMIN", nama: "Admin Lean Parkland", dept: "Lean Training", role: "admin" };
+        await loadAllUsers();
+        enterApp();
+        showToast("Berhasil masuk sebagai Admin!");
+      } else showToast("Username atau password Admin salah!");
+    };
+
+    function enterApp() {
+      document.getElementById("login-view").classList.add("hidden");
+      document.getElementById("app-view").classList.remove("hidden");
+      document.getElementById("user-badge").textContent = currentUser.role === "admin"
+        ? "ADMIN • Akses Penuh Semua Menu"
+        : `${currentUser.nama} • NIK: ${currentUser.nik}`;
+      document.getElementById("nav-admin-btn").classList.toggle("hidden", currentUser.role !== "admin");
+      if (currentUser.preScore !== null && currentUser.preScore !== undefined) {
+        const b = document.getElementById("pretest-score-badge");
+        b.textContent = `Nilai Pre-Test: ${currentUser.preScore}`;
+        b.classList.remove("hidden");
+        document.getElementById("btn-to-materi").classList.remove("hidden");
+      }
+      goTab(currentUser.role === "admin" ? "admin" : "pretest");
+    }
+
+    window.logout = function () {
+      currentUser = null;
+      document.getElementById("app-view").classList.add("hidden");
+      document.getElementById("login-view").classList.remove("hidden");
+    };
+
+    window.goTab = function (tabName) {
+      if (currentUser && currentUser.role !== "admin") {
+        if (tabName !== "pretest" && tabName !== "leaderboard" && (currentUser.preScore === null || currentUser.preScore === undefined)) {
+          showToast("Silakan selesaikan Pre-Test terlebih dahulu!");
+          tabName = "pretest";
+        }
+      }
+      document.querySelectorAll(".tab-panel").forEach(el => el.classList.add("hidden"));
+      document.getElementById(`tab-${tabName}`).classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tabName));
+      if (tabName === "leaderboard" || tabName === "admin") loadAllUsers();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.submitQuiz = async function (type) {
+      const prefix = type === "pretest" ? "pre" : "post";
+      let correct = 0;
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const checked = document.querySelector(`input[name="${prefix}_q${i}"]:checked`);
+        if (!checked) { showToast(`Soal nomor ${i + 1} belum dijawab!`); return; }
+        if (parseInt(checked.value, 10) === QUESTIONS[i].c) correct++;
+      }
+      const score = Math.round((correct / QUESTIONS.length) * 100);
+      if (type === "pretest") {
+        currentUser.preScore = score;
+        const badge = document.getElementById("pretest-score-badge");
+        badge.textContent = `Nilai Pre-Test: ${score}`;
+        badge.classList.remove("hidden");
+        document.getElementById("btn-to-materi").classList.remove("hidden");
+        showToast(`Pre-Test selesai! Nilai Anda: ${score}`);
+      } else {
+        currentUser.postScore = score;
+        const passed = score >= 70;
+        const badge = document.getElementById("posttest-score-badge");
+        badge.textContent = `Nilai Post-Test: ${score} (${passed ? "LULUS" : "BELUM LULUS"})`;
+        badge.classList.remove("hidden");
+        showToast(passed ? `Selamat! Anda LULUS dengan nilai ${score}` : `Nilai ${score} (< 70). Silakan ulangi Post-Test.`);
+      }
+      if (currentUser.role !== "admin") {
+        try {
+          await setDoc(doc(db, COL_NAME, currentUser.nik), {
+            nik: currentUser.nik, nama: currentUser.nama, dept: currentUser.dept,
+            preScore: currentUser.preScore, postScore: currentUser.postScore,
+            confirmed: !!currentUser.confirmed, updatedAt: new Date().toISOString()
+          }, { merge: true });
+        } catch (e) { console.warn(e); }
+      }
+      if (type === "posttest") setTimeout(() => goTab("leaderboard"), 1200);
+    };
+
+    window.resetPostTest = function () {
+      document.querySelectorAll(`input[name^="post_q"]`).forEach(el => (el.checked = false));
+      showToast("Form Post-Test dikosongkan. Silakan kerjakan ulang.");
+    };
+
+    window.loadMateriVideo = function () {
+      const url = document.getElementById("custom-video-url").value.trim();
+      const match = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
+      if (match && match[1]) {
+        document.getElementById("materi-video-iframe").src = `https://www.youtube.com/embed/${match[1]}`;
+        showToast("Video berhasil dimuat.");
+      } else showToast("Link YouTube tidak valid.");
+    };
+
+    window.loadAllUsers = async function () {
+      try {
+        const snap = await getDocs(collection(db, COL_NAME));
+        allUsers = snap.docs.map(d => ({ ...d.data(), nik: String(d.data().nik || d.id) }));
+        allUsers.sort((a, b) => (b.postScore ?? -1) - (a.postScore ?? -1));
+        pendingDeletes = [];
+        renderLeaderboard();
+        renderAdminTable();
+      } catch (e) { console.warn(e); }
+    };
+
+    window.renderLeaderboard = function () {
+      const filter = (document.getElementById("filter-nik")?.value || "").trim().toLowerCase();
+      const tbody = document.getElementById("leaderboard-tbody");
+      const list = allUsers.filter(u => !filter || String(u.nik).toLowerCase().includes(filter) || String(u.nama).toLowerCase().includes(filter));
+      if (!list.length) { tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400">Belum ada data peserta.</td></tr>`; return; }
+      tbody.innerHTML = list.map((u, idx) => {
+        const passed = Number(u.postScore) >= 70;
+        const canCert = passed && u.confirmed;
+        return `
+          <tr class="hover:bg-orange-500/5">
+            <td class="p-3.5 font-display font-bold text-orange-400">#${idx + 1}</td>
+            <td class="p-3.5 font-mono text-xs text-slate-300">${u.nik}</td>
+            <td class="p-3.5 font-semibold text-white">${u.nama}</td>
+            <td class="p-3.5 text-center font-mono">${u.preScore ?? "-"}</td>
+            <td class="p-3.5 text-center font-mono font-bold text-amber-300">${u.postScore ?? "-"}</td>
+            <td class="p-3.5 text-center"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${passed ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/20 text-rose-300"}">${passed ? "LULUS" : "BELUM LULUS"}</span></td>
+            <td class="p-3.5 text-center">${canCert ? `<button onclick="openCertModal('${u.nik}')" class="px-3 py-1 rounded-lg bg-gradient-to-r from-orange-500 to-amber-400 text-black font-bold text-xs">Lihat &amp; Download</button>` : `<span class="text-xs text-slate-500">${passed ? "Menunggu Konfirmasi" : "Belum Lulus"}</span>`}</td>
+          </tr>`;
+      }).join("");
+    };
+
+    window.renderAdminTable = function () {
+      const tbody = document.getElementById("admin-tbody");
+      if (!allUsers.length) { tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-400">Belum ada data peserta.</td></tr>`; return; }
+      tbody.innerHTML = allUsers.map((u, idx) => {
+        const passed = Number(u.postScore) >= 70;
+        return `
+          <tr data-index="${idx}" class="hover:bg-amber-500/5">
+            <td class="p-3 font-mono text-orange-400">${idx + 1}</td>
+            <td class="p-2"><input value="${u.nama || ""}" onchange="updateLocal(${idx}, 'nama', this.value)" class="w-full px-2 py-1 rounded bg-slate-950 border border-slate-700 text-white text-xs" /></td>
+            <td class="p-2"><input value="${u.nik || ""}" onchange="updateLocal(${idx}, 'nik', this.value)" class="w-full px-2 py-1 rounded bg-slate-950 border border-slate-700 text-white text-xs font-mono" /></td>
+            <td class="p-2"><input type="number" value="${u.preScore ?? ""}" onchange="updateLocal(${idx}, 'preScore', this.value === '' ? null : Number(this.value))" class="w-20 px-2 py-1 rounded bg-slate-950 border border-slate-700 text-white text-xs font-mono" /></td>
+            <td class="p-2"><input type="number" value="${u.postScore ?? ""}" onchange="updateLocal(${idx}, 'postScore', this.value === '' ? null : Number(this.value))" class="w-20 px-2 py-1 rounded bg-slate-950 border border-slate-700 text-white text-xs font-mono" /></td>
+            <td class="p-3 text-xs font-bold ${passed ? "text-emerald-300" : "text-rose-300"}">${passed ? "LULUS" : "BELUM LULUS"}</td>
+            <td class="p-3 text-center"><label class="inline-flex items-center gap-1.5 cursor-pointer text-xs"><input type="checkbox" ${u.confirmed ? "checked" : ""} onchange="updateLocal(${idx}, 'confirmed', this.checked)" class="accent-orange-500 w-4 h-4" /><span>${u.confirmed ? "Terkonfirmasi" : "Belum"}</span></label></td>
+            <td class="p-3 text-center"><button onclick="deleteLocal(${idx})" class="px-2.5 py-1 rounded bg-rose-500/20 border border-rose-400/40 text-rose-300 hover:bg-rose-500 hover:text-white text-xs">Hapus</button></td>
+          </tr>`;
+      }).join("");
+    };
+
+    window.updateLocal = function (idx, field, val) { allUsers[idx][field] = val; if (field === "postScore" || field === "confirmed") renderAdminTable(); };
+    window.deleteLocal = function (idx) {
+      const target = allUsers[idx];
+      if (!confirm(`Hapus data peserta ${target.nama} (${target.nik})?`)) return;
+      pendingDeletes.push(String(target.nik));
+      allUsers.splice(idx, 1);
+      renderAdminTable();
+      showToast("Ditandai hapus. Klik 'Simpan Perubahan' untuk memperbarui Firebase.");
+    };
+
+    window.saveAdminChanges = async function () {
+      try {
+        for (const nik of pendingDeletes) await deleteDoc(doc(db, COL_NAME, nik));
+        pendingDeletes = [];
+        for (const u of allUsers) {
+          await setDoc(doc(db, COL_NAME, String(u.nik)), {
+            nik: String(u.nik), nama: u.nama || "", dept: u.dept || "",
+            preScore: u.preScore ?? null, postScore: u.postScore ?? null,
+            confirmed: !!u.confirmed, updatedAt: new Date().toISOString()
+          }, { merge: true });
+        }
+        showToast("Semua perubahan berhasil disimpan ke Firebase!");
+        await loadAllUsers();
+      } catch (e) { showToast("Gagal menyimpan perubahan: " + e.message); }
+    };
+
+    window.openCertModal = function (nik) {
+      const u = allUsers.find(x => String(x.nik) === String(nik));
+      if (!u) return;
+      document.getElementById("cert-name").textContent = u.nama;
+      document.getElementById("cert-nik").textContent = u.nik;
+      document.getElementById("cert-score").textContent = u.postScore;
+      document.getElementById("cert-date").textContent = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+      document.getElementById("cert-modal").classList.remove("hidden");
+    };
+    window.closeCertModal = function () { document.getElementById("cert-modal").classList.add("hidden"); };
+
+    lucide.createIcons();
+    renderQuiz("pretest-questions", "pre");
+    renderQuiz("posttest-questions", "post");
+    renderCaseStudies();
+  </script>
+</body>
+</html>
