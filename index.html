@@ -605,21 +605,21 @@
     const COL_NAME = "lean_pdca_participants";
 
     const QUESTIONS = [
-      { q: "Apa kepanjangan dari PDCA dalam Lean Manufacturing?", a: ["Plan, Do, Check, Act", "Process, Data, Control, Audit", "Plan, Design, Create, Analyze", "Prepare, Deliver, Check, Approve"], c: 0 },
+      { q: "Apa kepanjangan dari PDCA dalam Lean Manufacturing?", a: ["Plan, Do, Check, Act", "Plan, Do, Control, Act", "Plan, Do, Create, Analyze", "Prepare, Deliver, Check, Approve"], c: 0 },
       { q: "Tujuan utama dari metode Root Cause Analysis (RCA) adalah...", a: ["Menyalahkan operator yang melakukan kesalahan", "Menemukan akar penyebab paling mendasar agar masalah tidak terulang", "Menambah jumlah dokumen inspeksi", "Mempercepat waktu istirahat operator"], c: 1 },
       { q: "Pada tahap PDCA manakah aktivitas Gemba dan penetapan target dilakukan?", a: ["Do", "Check", "Plan", "Act"], c: 2 },
       { q: "Apa fungsi utama Diagram Fishbone (Ishikawa)?", a: ["Menghitung total gaji karyawan", "Mengelompokkan kemungkinan penyebab masalah ke dalam kategori 6M", "Mengatur jadwal shift pabrik", "Membuat sertifikat pelatihan"], c: 1 },
-      { q: "Dalam metode 6M Fishbone, huruf 'M' yang berarti prosedur kerja adalah...", a: ["Man", "Machine", "Method", "Material"], c: 2 },
+      { q: "Dalam metode 4M+1E Fishbone, huruf 'M' yang berarti prosedur kerja adalah...", a: ["Man", "Machine", "Method", "Material"], c: 2 },
       { q: "Teknik bertanya 'Mengapa?' secara berulang hingga menemukan akar masalah disebut...", a: ["5S", "5-Why Analysis", "OEE", "Kanban"], c: 1 },
       { q: "Apa perbedaan utama solusi jangka pendek (Containment) dan jangka panjang?", a: ["Jangka pendek menghentikan defect sementara, jangka panjang menghilangkan akar masalah", "Tidak ada perbedaan", "Jangka pendek lebih mahal daripada jangka panjang", "Jangka panjang hanya untuk masalah kecil"], c: 0 },
       { q: "Pada tahap Check dalam PDCA, apa yang harus dilakukan?", a: ["Langsung menutup proyek tanpa data", "Membandingkan data hasil uji coba (After) terhadap target & kondisi awal (Before)", "Menghapus SOP lama", "Mengganti seluruh mesin"], c: 1 },
       { q: "Tindakan membakukan solusi yang berhasil ke dalam SOP dan menyebarkannya ke line lain disebut tahap...", a: ["Plan", "Do", "Check", "Act (Standardization & Yokoten)"], c: 3 },
       { q: "Pada kasus Bonding Sepatu Assembling Cell 6 (12 pasang), tindakan sortir & rework 100% termasuk...", a: ["Solusi Jangka Pendek (Containment)", "Solusi Jangka Panjang", "Akar Masalah", "Audit Eksternal"], c: 0 },
-      { q: "Jika hasil tahap Check menunjukkan target perbaikan belum tercapai, langkah selanjutnya adalah...", a: ["Langsung membuat SOP baru", "Kembali ke tahap Plan untuk analisis ulang akar masalah", "Mengabaikan masalah tersebut", "Menghentikan produksi selamanya"], c: 1 },
+      { q: "Jika hasil tahap Check menunjukkan target perbaikan belum tercapai, langkah selanjutnya adalah...", a: ["Langsung membuat SOP baru", "Kembali ke tahap Plan untuk analisis ulang akar masalah", "Kembali ke tahap Do untuk memastikan akar masalah", "Menghentikan produksi selamanya"], c: 1 },
       { q: "Mengapa turun ke lokasi kejadian (Gemba) sangat penting dalam PDCA?", a: ["Untuk melihat fakta & data aktual di lapangan secara langsung", "Hanya untuk formalitas", "Agar bisa menebak penyebab dari ruang rapat", "Mengurangi biaya listrik"], c: 0 },
       { q: "Berapa standar nilai minimal kelulusan Post-Test pada pelatihan Lean Digital ini?", a: ["50", "60", "70", "90"], c: 2 },
-      { q: "Pemasangan alarm buzzer pada oven aktivasi lem jika suhu di bawah 60°C merupakan contoh...", a: ["Solusi Jangka Panjang / Poka-Yoke", "Gejala masalah", "Solusi sementara", "Pemborosan (Waste)"], c: 0 },
-      { q: "Manakah yang termasuk kategori 6M dalam Fishbone Diagram?", a: ["Man, Machine, Method, Material, Measurement, Environment", "Money, Market, Media, Music, Map, Menu", "Move, Make, Mix, Mark, Measure, Manage", "Minute, Meter, Mile, Mass, Mode, Mean"], c: 0 }
+      { q: "Pemasangan alarm buzzer pada chamber aktivasi lem jika suhu di bawah 60°C merupakan contoh...", a: ["Solusi Jangka Panjang / Poka-Yoke", "Gejala masalah", "Solusi sementara", "Pemborosan (Waste)"], c: 0 },
+      { q: "Manakah yang termasuk kategori 4M+1E dalam Fishbone Diagram?", a: ["Man, Machine, Method, Material, Environment", "Man, Method, Media, Material, Environment", "Man, Machine, Method, Manage, Environment", "Minute, Meter, Mass, Mode, Mean"], c: 0 }
     ];
 
     const CASE_STUDIES = [
