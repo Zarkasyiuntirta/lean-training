@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Digital Lean Training — PDCA &amp; RCA | PT Parkland World Indonesia 2</title>
+  <title>Digital Lean Training — PDCA & RCA | PT Parkland World Indonesia 2</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -128,9 +128,9 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0; /* Jarak antar elemen di dalamnya dihilangkan */
+    gap: 0;
     margin-top: 0px;
-    margin-bottom: 0; /* Hapus jarak ke kalimat/badge di bawahnya */
+    margin-bottom: 0;
     padding-bottom: 0;
     perspective: 400px;
   }
@@ -140,7 +140,7 @@
     width: auto;
     object-fit: contain;
     display: block;
-    margin: 0 auto; /* Hapus margin bawah logo */
+    margin: 0 auto;
     transform-style: preserve-3d;
     animation: arcOrbit 12s ease-in-out infinite;
     filter: drop-shadow(0 8px 18px rgba(0, 168, 204, 0.25));
@@ -167,10 +167,10 @@
           PT Parkland World Indonesia 2 • Digital Lean Training
         </span>
         <h1 class="font-display text-3xl sm:text-5xl font-black tracking-tight text-white">
-          <span class="neon-text">PDCA &amp; ROOT CAUSE ANALYSIS</span>
+          <span class="neon-text">PDCA & ROOT CAUSE ANALYSIS</span>
         </h1>
         <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
-          Platform pembelajaran interaktif Lean Manufacturing untuk Supervisor &amp; Tim Operasional. Lulus dengan nilai Post-Test ≥ 70 untuk mendapatkan Sertifikat Digital resmi.
+          Platform pembelajaran interaktif Lean Manufacturing untuk Supervisor & Tim Operasional. Lulus dengan nilai Post-Test ≥ 70 untuk mendapatkan Sertifikat Digital resmi.
         </p>
       </div>
 
@@ -183,7 +183,7 @@
             </div>
             <div>
               <h2 class="font-display text-lg font-bold text-white">Masuk Peserta</h2>
-              <p class="text-xs text-slate-400">Daftar / lanjutkan pelatihan dengan NIK &amp; Nama</p>
+              <p class="text-xs text-slate-400">Daftar / lanjutkan pelatihan dengan NIK & Nama</p>
             </div>
           </div>
           <div class="space-y-3">
@@ -213,7 +213,7 @@
             </div>
             <div>
               <h2 class="font-display text-lg font-bold text-white">Masuk Admin</h2>
-              <p class="text-xs text-slate-400">Akses penuh semua menu, edit data &amp; konfirmasi sertifikat</p>
+              <p class="text-xs text-slate-400">Akses penuh semua menu, edit data & konfirmasi sertifikat</p>
             </div>
           </div>
           <div class="space-y-3">
@@ -239,7 +239,7 @@
 
   <!-- APP VIEW -->
   <div id="app-view" class="hidden relative z-10 min-h-screen flex flex-col">
-    <!-- Top Navbar (Menu Praktek Form dihapus) -->
+    <!-- Top Navbar -->
     <header class="sticky top-0 z-40 bg-[#090605]/90 backdrop-blur-xl border-b border-orange-500/25">
       <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
@@ -247,14 +247,14 @@
             P
           </div>
           <div>
-            <div class="font-display text-sm font-bold text-white leading-none">LEAN <span class="neon-text">PDCA &amp; RCA</span></div>
+            <div class="font-display text-sm font-bold text-white leading-none">LEAN <span class="neon-text">PDCA & RCA</span></div>
             <div id="user-badge" class="font-mono text-[11px] text-orange-300 mt-0.5">-</div>
           </div>
         </div>
 
         <nav class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
           <button onclick="goTab('pretest')" data-tab="pretest" class="nav-btn px-3 py-1.5 rounded-lg border border-orange-500/30 text-slate-200 hover:border-orange-400 transition">1. Pre-Test</button>
-          <button onclick="goTab('materi')" data-tab="materi" class="nav-btn px-3 py-1.5 rounded-lg border border-orange-500/30 text-slate-200 hover:border-orange-400 transition">2. Materi &amp; Kasus</button>
+          <button onclick="goTab('materi')" data-tab="materi" class="nav-btn px-3 py-1.5 rounded-lg border border-orange-500/30 text-slate-200 hover:border-orange-400 transition">2. Materi & Kasus</button>
           <button onclick="goTab('posttest')" data-tab="posttest" class="nav-btn px-3 py-1.5 rounded-lg border border-orange-500/30 text-slate-200 hover:border-orange-400 transition">3. Post-Test</button>
           <button onclick="goTab('leaderboard')" data-tab="leaderboard" class="nav-btn px-3 py-1.5 rounded-lg border border-orange-500/30 text-slate-200 hover:border-orange-400 transition">4. Leaderboard</button>
           <button id="nav-admin-btn" onclick="goTab('admin')" data-tab="admin" class="hidden nav-btn px-3 py-1.5 rounded-lg border border-amber-400/50 text-amber-300 hover:bg-amber-400 hover:text-black transition">5. Data Peserta</button>
@@ -271,7 +271,7 @@
           <div class="flex flex-wrap items-center justify-between gap-4 border-b border-orange-500/25 pb-4 mb-6">
             <div>
               <span class="font-mono text-xs text-orange-400 uppercase tracking-widest">Tahap 01 // Diagnostic Assessment</span>
-              <h2 class="font-display text-2xl font-black text-white mt-1">Pre-Test PDCA &amp; RCA (15 Soal)</h2>
+              <h2 class="font-display text-2xl font-black text-white mt-1">Pre-Test PDCA & RCA (15 Soal)</h2>
               <p class="text-xs sm:text-sm text-slate-300 mt-1">Kerjakan 15 soal pilihan ganda berikut untuk mengukur pemahaman awal Anda sebelum membuka materi.</p>
             </div>
             <div id="pretest-score-badge" class="hidden px-4 py-2 rounded-xl bg-orange-500/20 border border-orange-400/50 font-mono text-sm font-bold text-orange-300"></div>
@@ -284,7 +284,7 @@
               Kirim Jawaban Pre-Test
             </button>
             <button id="btn-to-materi" onclick="goTab('materi')" class="hidden px-6 py-3 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-300 font-display font-bold text-sm hover:bg-emerald-400 hover:text-black transition">
-              Lanjut ke Materi &amp; Studi Kasus →
+              Lanjut ke Materi & Studi Kasus →
             </button>
           </div>
         </div>
@@ -292,12 +292,11 @@
 
       <!-- TAB 2: MATERI & 3 STUDI KASUS LENGKAP -->
       <section id="tab-materi" class="tab-panel hidden space-y-8">
-        <!-- Video Contoh -->
         <div class="card-3d neon-orange rounded-3xl p-6 sm:p-8 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span class="font-mono text-xs text-orange-400 uppercase tracking-widest">Tahap 02 // Video &amp; Deep Dive</span>
-              <h2 class="font-display text-2xl font-black text-white mt-1">Video Pengantar PDCA &amp; Root Cause Analysis</h2>
+              <span class="font-mono text-xs text-orange-400 uppercase tracking-widest">Tahap 02 // Video & Deep Dive</span>
+              <h2 class="font-display text-2xl font-black text-white mt-1">Video Pengantar PDCA & Root Cause Analysis</h2>
             </div>
             <div class="flex items-center gap-2">
               <input id="custom-video-url" type="text" placeholder="Tempel link YouTube lain..." class="px-3 py-1.5 rounded-lg bg-black/60 border border-orange-500/30 text-xs text-white focus:outline-none focus:border-orange-400 w-56" />
@@ -309,7 +308,6 @@
           </div>
         </div>
 
-        <!-- Kupas Tuntas PDCA & RCA -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="card-3d neon-orange rounded-3xl p-6 space-y-4">
             <h3 class="font-display text-xl font-bold text-orange-400">PDCA Adalah...</h3>
@@ -331,8 +329,8 @@
             </p>
             <div class="space-y-2.5 text-xs sm:text-sm">
               <div class="p-3 rounded-xl bg-black/50 border border-orange-500/30"><strong class="text-orange-400">Langkah 1:</strong> Petakan penyebab pada Fishbone (Man, Machine, Method, Material, Measurement, Environment).</div>
-              <div class="p-3 rounded-xl bg-black/50 border border-amber-500/30"><strong class="text-amber-300">Langkah 2:</strong> Uji 3 potensi penyebab di Tabel Cek Lapangan (fakta Gemba &amp; skor).</div>
-              <div class="p-3 rounded-xl bg-black/50 border border-emerald-500/30"><strong class="text-emerald-300">Langkah 3:</strong> Jalankan 5-Why dari potensi paling potensial → susun Containment &amp; Permanent Action.</div>
+              <div class="p-3 rounded-xl bg-black/50 border border-amber-500/30"><strong class="text-amber-300">Langkah 2:</strong> Uji 3 potensi penyebab di Tabel Cek Lapangan (fakta Gemba & skor).</div>
+              <div class="p-3 rounded-xl bg-black/50 border border-emerald-500/30"><strong class="text-emerald-300">Langkah 3:</strong> Jalankan 5-Why dari potensi paling potensial → susun Containment & Permanent Action.</div>
             </div>
           </div>
         </div>
@@ -380,11 +378,10 @@
 <div class="case-image-box">
   <span class="case-badge">formpdca</span>
   <div class="case-image-wrapper">
-    <img src="PARKLAND-trans.jpeg" alt="Gambar Studi Kasus 01 Assembling">
+    <img src="formpdca.jpeg" alt="Gambar Studi Kasus 01 Assembling">
   </div>
 </div>
 
-        <!-- Container 3 Studi Kasus Lengkap (di-render otomatis via JS) -->
         <div id="case-studies-container" class="space-y-8"></div>
 
         <div class="flex justify-end">
@@ -400,7 +397,7 @@
           <div class="flex flex-wrap items-center justify-between gap-4 border-b border-orange-500/25 pb-4 mb-6">
             <div>
               <span class="font-mono text-xs text-emerald-400 uppercase tracking-widest">Tahap 03 // Final Evaluation</span>
-              <h2 class="font-display text-2xl font-black text-white mt-1">Post-Test PDCA &amp; RCA (15 Soal)</h2>
+              <h2 class="font-display text-2xl font-black text-white mt-1">Post-Test PDCA & RCA (15 Soal)</h2>
               <p class="text-xs sm:text-sm text-slate-300 mt-1">Batas lulus: <strong>≥ 70</strong>. Jika belum lulus, Anda dapat mengulang Post-Test. Nilai tes terakhir akan tampil di Leaderboard.</p>
             </div>
             <div id="posttest-score-badge" class="hidden px-4 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/50 font-mono text-sm font-bold text-emerald-300"></div>
@@ -427,7 +424,7 @@
         <div class="card-3d neon-orange rounded-3xl p-6 sm:p-8 space-y-5">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <span class="font-mono text-xs text-orange-400 uppercase tracking-widest">Tahap 04 // Ranking &amp; Certificates</span>
+              <span class="font-mono text-xs text-orange-400 uppercase tracking-widest">Tahap 04 // Ranking & Certificates</span>
               <h2 class="font-display text-2xl font-black text-white mt-1">Leaderboard Peserta</h2>
               <p class="text-xs sm:text-sm text-slate-300 mt-1">Filter berdasarkan NIK untuk melihat ranking, nilai Pre-Test, Post-Test terakhir, status kelulusan, dan sertifikat Anda.</p>
             </div>
@@ -464,16 +461,43 @@
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <span class="font-mono text-xs text-amber-300 uppercase tracking-widest">Admin Console // Full Control</span>
-              <h2 class="font-display text-2xl font-black text-white mt-1">Data Peserta &amp; Konfirmasi Sertifikat</h2>
-              <p class="text-xs text-slate-300 mt-1">Setiap kolom dapat diedit langsung atau dihapus. Klik <strong>Simpan Perubahan</strong> di atas tabel untuk menyimpan ke Firebase Firestore.</p>
+              <h2 class="font-display text-2xl font-black text-white mt-1">Data Peserta & Konfirmasi Sertifikat</h2>
+              <p class="text-xs text-slate-300 mt-1">Klik <strong>Edit</strong> untuk mengaktifkan edit semua kolom (termasuk tanggal Pre-Test & Post-Test), lalu klik <strong>Simpan</strong> untuk menyimpan ke Firebase Firestore.</p>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="saveAdminChanges()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-400 text-black font-display font-bold text-xs shadow-[0_0_20px_rgba(255,107,0,0.45)] hover:opacity-95 transition">
-                Simpan Perubahan
+              <button id="btn-admin-edit" onclick="toggleAdminEdit()" class="px-5 py-2.5 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-300 font-display font-bold text-xs hover:bg-amber-400 hover:text-black transition">
+                Edit
+              </button>
+              <button id="btn-admin-save" onclick="saveAdminChanges()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-400 text-black font-display font-bold text-xs shadow-[0_0_20px_rgba(255,107,0,0.45)] hover:opacity-95 transition">
+                Simpan
               </button>
               <button onclick="loadAllUsers()" class="px-4 py-2.5 rounded-xl bg-slate-900 border border-orange-500/30 text-orange-300 font-display font-bold text-xs hover:border-orange-400 transition">
                 Muat Ulang
               </button>
+            </div>
+          </div>
+
+          <!-- Filter Semua Kolom -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2 p-3.5 rounded-2xl bg-black/60 border border-amber-500/30 text-xs">
+            <input id="f-no" oninput="renderAdminTable()" type="text" placeholder="Filter No..." class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-400" />
+            <input id="f-nama" oninput="renderAdminTable()" type="text" placeholder="Filter Nama..." class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-400" />
+            <input id="f-nik" oninput="renderAdminTable()" type="text" placeholder="Filter NIK..." class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-400" />
+            <input id="f-pre" oninput="renderAdminTable()" type="text" placeholder="Filter Pre..." class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-400" />
+            <input id="f-pre-date" onchange="renderAdminTable()" type="date" title="Filter Tgl Pre-Test" class="px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-400" />
+            <input id="f-post" oninput="renderAdminTable()" type="text" placeholder="Filter Post..." class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-400" />
+            <input id="f-post-date" onchange="renderAdminTable()" type="date" title="Filter Tgl Post-Test" class="px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-400" />
+            <select id="f-status" onchange="renderAdminTable()" class="px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-400">
+              <option value="ALL">Status: Semua</option>
+              <option value="LULUS">LULUS</option>
+              <option value="BELUM LULUS">BELUM LULUS</option>
+            </select>
+            <div class="flex items-center gap-1.5">
+              <select id="f-cert" onchange="renderAdminTable()" class="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-400">
+                <option value="ALL">Cert: Semua</option>
+                <option value="YES">Terkonfirmasi</option>
+                <option value="NO">Belum</option>
+              </select>
+              <button onclick="resetAdminColumnFilters()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold shrink-0">Reset</button>
             </div>
           </div>
 
@@ -485,7 +509,9 @@
                   <th class="p-3">Nama</th>
                   <th class="p-3">NIK</th>
                   <th class="p-3">Nilai Pre-Test</th>
+                  <th class="p-3">Tgl Pre-Test</th>
                   <th class="p-3">Nilai Post-Test</th>
+                  <th class="p-3">Tgl Post-Test</th>
                   <th class="p-3">Status Lulus</th>
                   <th class="p-3">Konfirmasi Sertifikat</th>
                   <th class="p-3 text-center">Hapus</th>
@@ -517,7 +543,7 @@
         <div class="flex items-start justify-between">
           <div>
             <div class="font-display text-lg sm:text-2xl font-black text-orange-400 tracking-widest">PT PARKLAND WORLD INDONESIA 2</div>
-            <div class="font-mono text-[10px] sm:text-xs text-slate-300 tracking-widest uppercase">Digital Lean Training &amp; Operational Excellence</div>
+            <div class="font-mono text-[10px] sm:text-xs text-slate-300 tracking-widest uppercase">Digital Lean Training & Operational Excellence</div>
           </div>
           <div class="px-3 py-1 rounded-full bg-orange-500/20 border border-orange-400 font-mono text-[10px] sm:text-xs text-orange-300 font-bold">
             VERIFIED CERTIFICATE
@@ -526,14 +552,14 @@
 
         <div class="text-center space-y-2 sm:space-y-4 my-auto">
           <div class="font-mono text-xs sm:text-sm text-amber-300 tracking-[0.25em] uppercase">Sertifikat Penyelesaian</div>
-          <h2 class="font-display text-2xl sm:text-5xl font-black text-white neon-text">PDCA &amp; ROOT CAUSE ANALYSIS</h2>
+          <h2 class="font-display text-2xl sm:text-5xl font-black text-white neon-text">PDCA & ROOT CAUSE ANALYSIS</h2>
           <p class="text-xs sm:text-sm text-slate-300">Dengan ini menyatakan bahwa:</p>
           <div id="cert-name" class="font-display text-xl sm:text-4xl font-extrabold text-orange-400 underline decoration-amber-400/60 underline-offset-8">-</div>
           <div class="font-mono text-xs sm:text-sm text-slate-300">
             NIK: <span id="cert-nik" class="text-white font-bold">-</span> • Nilai Post-Test: <span id="cert-score" class="text-emerald-400 font-bold">-</span>
           </div>
           <p class="text-[11px] sm:text-xs text-slate-400 max-w-2xl mx-auto">
-            Telah menyelesaikan seluruh modul pelatihan digital Problem Solving (PDCA) &amp; Root Cause Analysis (RCA) serta dinyatakan <strong>LULUS</strong> sesuai standar kompetensi Digital Lean Training PT Parkland World Indonesia 2.
+            Telah menyelesaikan seluruh modul pelatihan digital Problem Solving (PDCA) & Root Cause Analysis (RCA) serta dinyatakan <strong>LULUS</strong> sesuai standar kompetensi Digital Lean Training PT Parkland World Indonesia 2.
           </p>
         </div>
 
@@ -753,47 +779,22 @@
             <span class="px-3 py-1 rounded-full bg-orange-500/20 border border-orange-400/50 text-orange-300 font-mono text-xs font-bold">${c.badge}</span>
             <h3 class="font-display text-2xl font-black text-white mt-2">${c.title}</h3>
           </div>
-
-          <!-- Ringkasan PDCA -->
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs sm:text-sm">
-            <div class="p-4 rounded-2xl bg-black/60 border border-orange-500/35">
-              <div class="font-display font-bold text-orange-400 mb-1">PLAN</div>
-              <p class="text-slate-300">${c.pdca.plan}</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-black/60 border border-amber-500/35">
-              <div class="font-display font-bold text-amber-300 mb-1">DO</div>
-              <p class="text-slate-300">${c.pdca.do}</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-black/60 border border-cyan-500/35">
-              <div class="font-display font-bold text-cyan-300 mb-1">CHECK</div>
-              <p class="text-slate-300">${c.pdca.check}</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-black/60 border border-emerald-500/35">
-              <div class="font-display font-bold text-emerald-300 mb-1">ACT</div>
-              <p class="text-slate-300">${c.pdca.act}</p>
-            </div>
+            <div class="p-4 rounded-2xl bg-black/60 border border-orange-500/35"><div class="font-display font-bold text-orange-400 mb-1">PLAN</div><p class="text-slate-300">${c.pdca.plan}</p></div>
+            <div class="p-4 rounded-2xl bg-black/60 border border-amber-500/35"><div class="font-display font-bold text-amber-300 mb-1">DO</div><p class="text-slate-300">${c.pdca.do}</p></div>
+            <div class="p-4 rounded-2xl bg-black/60 border border-cyan-500/35"><div class="font-display font-bold text-cyan-300 mb-1">CHECK</div><p class="text-slate-300">${c.pdca.check}</p></div>
+            <div class="p-4 rounded-2xl bg-black/60 border border-emerald-500/35"><div class="font-display font-bold text-emerald-300 mb-1">ACT</div><p class="text-slate-300">${c.pdca.act}</p></div>
           </div>
-
-          <!-- Fishbone SVG -->
           <div class="space-y-2">
             <h4 class="font-display text-sm font-bold text-orange-300 uppercase tracking-wider">Diagram Fishbone (6M)</h4>
-            <div class="rounded-2xl bg-black/75 border border-orange-500/30 p-3 overflow-x-auto">
-              ${buildFishboneSvg(c)}
-            </div>
+            <div class="rounded-2xl bg-black/75 border border-orange-500/30 p-3 overflow-x-auto">${buildFishboneSvg(c)}</div>
           </div>
-
-          <!-- Tabel Cek Lapangan (3 Potensi Penyebab) -->
           <div class="space-y-2">
             <h4 class="font-display text-sm font-bold text-amber-300 uppercase tracking-wider">Tabel Cek Lapangan (3 Potensi Penyebab → Awal 5-Why)</h4>
             <div class="overflow-x-auto rounded-2xl border border-orange-500/30">
               <table class="w-full text-left text-xs sm:text-sm">
                 <thead class="bg-orange-950/60 text-orange-300 font-display uppercase text-[11px]">
-                  <tr>
-                    <th class="p-3">Kode</th>
-                    <th class="p-3">Potensi Penyebab</th>
-                    <th class="p-3">Hasil Cek Lapangan (Gemba)</th>
-                    <th class="p-3 text-center">Seleksi 5-Why</th>
-                  </tr>
+                  <tr><th class="p-3">Kode</th><th class="p-3">Potensi Penyebab</th><th class="p-3">Hasil Cek Lapangan (Gemba)</th><th class="p-3 text-center">Seleksi 5-Why</th></tr>
                 </thead>
                 <tbody class="divide-y divide-slate-800 bg-black/55">
                   ${c.fieldChecks.map(fc => `
@@ -801,45 +802,40 @@
                       <td class="p-3 font-mono font-bold text-orange-400">${fc.id}</td>
                       <td class="p-3 font-semibold text-white">${fc.pot}</td>
                       <td class="p-3 text-slate-300">${fc.fakta}</td>
-                      <td class="p-3 text-center">
-                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${fc.top ? "bg-orange-500 text-black" : "bg-slate-800 text-slate-300"}">
-                          ${fc.status}
-                        </span>
-                      </td>
+                      <td class="p-3 text-center"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${fc.top ? "bg-orange-500 text-black" : "bg-slate-800 text-slate-300"}">${fc.status}</span></td>
                     </tr>
                   `).join("")}
                 </tbody>
               </table>
             </div>
           </div>
-
-          <!-- 5-Why + Solusi -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 text-xs sm:text-sm">
             <div class="p-5 rounded-2xl bg-black/60 border border-orange-500/30 space-y-2">
               <h4 class="font-display font-bold text-orange-400">5-Why Analysis (Mulai dari Potensi Paling Potensial)</h4>
-              <ol class="list-decimal pl-5 space-y-1.5 text-slate-300">
-                ${c.fiveWhy.map(w => `<li>${w}</li>`).join("")}
-              </ol>
+              <ol class="list-decimal pl-5 space-y-1.5 text-slate-300">${c.fiveWhy.map(w => `<li>${w}</li>`).join("")}</ol>
             </div>
             <div class="p-5 rounded-2xl bg-black/60 border border-emerald-500/30 space-y-3">
-              <h4 class="font-display font-bold text-emerald-300">Penyelesaian Jangka Pendek &amp; Jangka Panjang</h4>
-              <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30">
-                <strong class="text-amber-300 block">Jangka Pendek (Containment):</strong>
-                <span class="text-slate-300">${c.shortAct}</span>
-              </div>
-              <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-400/30">
-                <strong class="text-emerald-300 block">Jangka Panjang (Permanent Action):</strong>
-                <span class="text-slate-300">${c.longAct}</span>
-              </div>
+              <h4 class="font-display font-bold text-emerald-300">Penyelesaian Jangka Pendek & Jangka Panjang</h4>
+              <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30"><strong class="text-amber-300 block">Jangka Pendek (Containment):</strong><span class="text-slate-300">${c.shortAct}</span></div>
+              <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-400/30"><strong class="text-emerald-300 block">Jangka Panjang (Permanent Action):</strong><span class="text-slate-300">${c.longAct}</span></div>
             </div>
           </div>
         </div>
       `).join("");
     }
 
+    function toDateVal(v) {
+      if (!v) return "";
+      const s = String(v).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const d = new Date(s);
+      return Number.isNaN(d.getTime()) ? "" : d.toISOString().slice(0, 10);
+    }
+
     let currentUser = null;
     let allUsers = [];
     let pendingDeletes = [];
+    let isAdminEditing = false;
 
     window.showToast = function (msg) {
       const el = document.getElementById("toast");
@@ -871,7 +867,7 @@
       const dept = document.getElementById("login-dept").value.trim() || "Operasional";
       if (!nik || !nama) { showToast("NIK dan Nama Lengkap wajib diisi!"); return; }
 
-      currentUser = { nik, nama, dept, role: "user", preScore: null, postScore: null, confirmed: false, updatedAt: new Date().toISOString() };
+      currentUser = { nik, nama, dept, role: "user", preScore: null, postScore: null, preTestDate: "", postTestDate: "", confirmed: false, updatedAt: new Date().toISOString() };
       try {
         await loadAllUsers();
         const existing = allUsers.find(u => String(u.nik) === String(nik));
@@ -879,6 +875,7 @@
         await setDoc(doc(db, COL_NAME, nik), {
           nik: currentUser.nik, nama: currentUser.nama, dept: currentUser.dept,
           preScore: currentUser.preScore, postScore: currentUser.postScore,
+          preTestDate: toDateVal(currentUser.preTestDate), postTestDate: toDateVal(currentUser.postTestDate),
           confirmed: !!currentUser.confirmed, updatedAt: new Date().toISOString()
         }, { merge: true });
       } catch (e) { console.warn(e); }
@@ -890,6 +887,8 @@
       const p = document.getElementById("admin-pass").value.trim();
       if (u === "Leanparkland" && p === "13579") {
         currentUser = { nik: "ADMIN", nama: "Admin Lean Parkland", dept: "Lean Training", role: "admin" };
+        isAdminEditing = false;
+        syncEditBtn();
         await loadAllUsers();
         enterApp();
         showToast("Berhasil masuk sebagai Admin!");
@@ -914,6 +913,8 @@
 
     window.logout = function () {
       currentUser = null;
+      isAdminEditing = false;
+      syncEditBtn();
       document.getElementById("app-view").classList.add("hidden");
       document.getElementById("login-view").classList.remove("hidden");
     };
@@ -941,8 +942,11 @@
         if (parseInt(checked.value, 10) === QUESTIONS[i].c) correct++;
       }
       const score = Math.round((correct / QUESTIONS.length) * 100);
+      const today = new Date().toISOString().slice(0, 10);
+
       if (type === "pretest") {
         currentUser.preScore = score;
+        currentUser.preTestDate = today;
         const badge = document.getElementById("pretest-score-badge");
         badge.textContent = `Nilai Pre-Test: ${score}`;
         badge.classList.remove("hidden");
@@ -950,6 +954,7 @@
         showToast(`Pre-Test selesai! Nilai Anda: ${score}`);
       } else {
         currentUser.postScore = score;
+        currentUser.postTestDate = today;
         const passed = score >= 70;
         const badge = document.getElementById("posttest-score-badge");
         badge.textContent = `Nilai Post-Test: ${score} (${passed ? "LULUS" : "BELUM LULUS"})`;
@@ -961,6 +966,7 @@
           await setDoc(doc(db, COL_NAME, currentUser.nik), {
             nik: currentUser.nik, nama: currentUser.nama, dept: currentUser.dept,
             preScore: currentUser.preScore, postScore: currentUser.postScore,
+            preTestDate: toDateVal(currentUser.preTestDate), postTestDate: toDateVal(currentUser.postTestDate),
             confirmed: !!currentUser.confirmed, updatedAt: new Date().toISOString()
           }, { merge: true });
         } catch (e) { console.warn(e); }
@@ -982,10 +988,45 @@
       } else showToast("Link YouTube tidak valid.");
     };
 
+    function syncEditBtn() {
+      const btn = document.getElementById("btn-admin-edit");
+      if (!btn) return;
+      btn.textContent = isAdminEditing ? "Batal Edit" : "Edit";
+      btn.className = isAdminEditing
+        ? "px-5 py-2.5 rounded-xl bg-rose-500/20 border border-rose-400 text-rose-300 font-display font-bold text-xs hover:bg-rose-500 hover:text-white transition"
+        : "px-5 py-2.5 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-300 font-display font-bold text-xs hover:bg-amber-400 hover:text-black transition";
+    }
+
+    window.toggleAdminEdit = function () {
+      isAdminEditing = !isAdminEditing;
+      syncEditBtn();
+      renderAdminTable();
+      showToast(isAdminEditing ? "Mode Edit aktif: semua kolom dapat diedit." : "Mode Edit ditutup.");
+    };
+
+    window.resetAdminColumnFilters = function () {
+      ["f-no", "f-nama", "f-nik", "f-pre", "f-pre-date", "f-post", "f-post-date"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      document.getElementById("f-status").value = "ALL";
+      document.getElementById("f-cert").value = "ALL";
+      renderAdminTable();
+    };
+
     window.loadAllUsers = async function () {
       try {
         const snap = await getDocs(collection(db, COL_NAME));
-        allUsers = snap.docs.map(d => ({ ...d.data(), nik: String(d.data().nik || d.id) }));
+        allUsers = snap.docs.map(d => {
+          const data = d.data();
+          return {
+            ...data,
+            _docId: d.id,
+            nik: String(data.nik || d.id),
+            preTestDate: toDateVal(data.preTestDate),
+            postTestDate: toDateVal(data.postTestDate)
+          };
+        });
         allUsers.sort((a, b) => (b.postScore ?? -1) - (a.postScore ?? -1));
         pendingDeletes = [];
         renderLeaderboard();
@@ -1009,51 +1050,103 @@
             <td class="p-3.5 text-center font-mono">${u.preScore ?? "-"}</td>
             <td class="p-3.5 text-center font-mono font-bold text-amber-300">${u.postScore ?? "-"}</td>
             <td class="p-3.5 text-center"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${passed ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/20 text-rose-300"}">${passed ? "LULUS" : "BELUM LULUS"}</span></td>
-            <td class="p-3.5 text-center">${canCert ? `<button onclick="openCertModal('${u.nik}')" class="px-3 py-1 rounded-lg bg-gradient-to-r from-orange-500 to-amber-400 text-black font-bold text-xs">Lihat &amp; Download</button>` : `<span class="text-xs text-slate-500">${passed ? "Menunggu Konfirmasi" : "Belum Lulus"}</span>`}</td>
+            <td class="p-3.5 text-center">${canCert ? `<button onclick="openCertModal('${u.nik}')" class="px-3 py-1 rounded-lg bg-gradient-to-r from-orange-500 to-amber-400 text-black font-bold text-xs">Lihat & Download</button>` : `<span class="text-xs text-slate-500">${passed ? "Menunggu Konfirmasi" : "Belum Lulus"}</span>`}</td>
           </tr>`;
       }).join("");
     };
 
     window.renderAdminTable = function () {
       const tbody = document.getElementById("admin-tbody");
-      if (!allUsers.length) { tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-400">Belum ada data peserta.</td></tr>`; return; }
-      tbody.innerHTML = allUsers.map((u, idx) => {
+      if (!allUsers.length) { tbody.innerHTML = `<tr><td colspan="10" class="p-6 text-center text-slate-400">Belum ada data peserta.</td></tr>`; return; }
+
+      const fNo = (document.getElementById("f-no")?.value || "").trim().toLowerCase();
+      const fNama = (document.getElementById("f-nama")?.value || "").trim().toLowerCase();
+      const fNik = (document.getElementById("f-nik")?.value || "").trim().toLowerCase();
+      const fPre = (document.getElementById("f-pre")?.value || "").trim().toLowerCase();
+      const fPreDate = document.getElementById("f-pre-date")?.value || "";
+      const fPost = (document.getElementById("f-post")?.value || "").trim().toLowerCase();
+      const fPostDate = document.getElementById("f-post-date")?.value || "";
+      const fStatus = document.getElementById("f-status")?.value || "ALL";
+      const fCert = document.getElementById("f-cert")?.value || "ALL";
+
+      const rows = allUsers
+        .map((u, idx) => ({ u, idx, no: idx + 1 }))
+        .filter(({ u, no }) => {
+          const passed = Number(u.postScore) >= 70;
+          const statusTxt = passed ? "LULUS" : "BELUM LULUS";
+          if (fNo && !String(no).includes(fNo)) return false;
+          if (fNama && !String(u.nama || "").toLowerCase().includes(fNama)) return false;
+          if (fNik && !String(u.nik || "").toLowerCase().includes(fNik)) return false;
+          if (fPre && !String(u.preScore ?? "").toLowerCase().includes(fPre)) return false;
+          if (fPreDate && toDateVal(u.preTestDate) !== fPreDate) return false;
+          if (fPost && !String(u.postScore ?? "").toLowerCase().includes(fPost)) return false;
+          if (fPostDate && toDateVal(u.postTestDate) !== fPostDate) return false;
+          if (fStatus !== "ALL" && statusTxt !== fStatus) return false;
+          if (fCert === "YES" && !u.confirmed) return false;
+          if (fCert === "NO" && u.confirmed) return false;
+          return true;
+        });
+
+      if (!rows.length) { tbody.innerHTML = `<tr><td colspan="10" class="p-6 text-center text-slate-400">Tidak ada data sesuai filter.</td></tr>`; return; }
+
+      const dis = isAdminEditing ? "" : "disabled";
+      const cls = isAdminEditing ? "bg-slate-950 border-amber-400/70 text-white" : "bg-black/40 border-slate-800 text-slate-400 cursor-not-allowed";
+
+      tbody.innerHTML = rows.map(({ u, idx, no }) => {
         const passed = Number(u.postScore) >= 70;
         return `
           <tr data-index="${idx}" class="hover:bg-amber-500/5">
-            <td class="p-3 font-mono text-orange-400">${idx + 1}</td>
-            <td class="p-2"><input value="${u.nama || ""}" onchange="updateLocal(${idx}, 'nama', this.value)" class="w-full px-2 py-1 rounded bg-slate-950 border border-slate-700 text-white text-xs" /></td>
-            <td class="p-2"><input value="${u.nik || ""}" onchange="updateLocal(${idx}, 'nik', this.value)" class="w-full px-2 py-1 rounded bg-slate-950 border border-slate-700 text-white text-xs font-mono" /></td>
-            <td class="p-2"><input type="number" value="${u.preScore ?? ""}" onchange="updateLocal(${idx}, 'preScore', this.value === '' ? null : Number(this.value))" class="w-20 px-2 py-1 rounded bg-slate-950 border border-slate-700 text-white text-xs font-mono" /></td>
-            <td class="p-2"><input type="number" value="${u.postScore ?? ""}" onchange="updateLocal(${idx}, 'postScore', this.value === '' ? null : Number(this.value))" class="w-20 px-2 py-1 rounded bg-slate-950 border border-slate-700 text-white text-xs font-mono" /></td>
+            <td class="p-3 font-mono text-orange-400">${no}</td>
+            <td class="p-2"><input ${dis} value="${u.nama || ""}" onchange="updateLocal(${idx}, 'nama', this.value)" class="w-36 px-2 py-1 rounded border text-xs ${cls}" /></td>
+            <td class="p-2"><input ${dis} value="${u.nik || ""}" onchange="updateLocal(${idx}, 'nik', this.value)" class="w-28 px-2 py-1 rounded border text-xs font-mono ${cls}" /></td>
+            <td class="p-2"><input ${dis} type="number" value="${u.preScore ?? ""}" onchange="updateLocal(${idx}, 'preScore', this.value === '' ? null : Number(this.value))" class="w-20 px-2 py-1 rounded border text-xs font-mono ${cls}" /></td>
+            <td class="p-2"><input ${dis} type="date" value="${toDateVal(u.preTestDate)}" onchange="updateLocal(${idx}, 'preTestDate', this.value)" class="w-32 px-2 py-1 rounded border text-xs font-mono ${cls}" /></td>
+            <td class="p-2"><input ${dis} type="number" value="${u.postScore ?? ""}" onchange="updateLocal(${idx}, 'postScore', this.value === '' ? null : Number(this.value))" class="w-20 px-2 py-1 rounded border text-xs font-mono ${cls}" /></td>
+            <td class="p-2"><input ${dis} type="date" value="${toDateVal(u.postTestDate)}" onchange="updateLocal(${idx}, 'postTestDate', this.value)" class="w-32 px-2 py-1 rounded border text-xs font-mono ${cls}" /></td>
             <td class="p-3 text-xs font-bold ${passed ? "text-emerald-300" : "text-rose-300"}">${passed ? "LULUS" : "BELUM LULUS"}</td>
-            <td class="p-3 text-center"><label class="inline-flex items-center gap-1.5 cursor-pointer text-xs"><input type="checkbox" ${u.confirmed ? "checked" : ""} onchange="updateLocal(${idx}, 'confirmed', this.checked)" class="accent-orange-500 w-4 h-4" /><span>${u.confirmed ? "Terkonfirmasi" : "Belum"}</span></label></td>
-            <td class="p-3 text-center"><button onclick="deleteLocal(${idx})" class="px-2.5 py-1 rounded bg-rose-500/20 border border-rose-400/40 text-rose-300 hover:bg-rose-500 hover:text-white text-xs">Hapus</button></td>
+            <td class="p-3 text-center"><label class="inline-flex items-center gap-1.5 ${isAdminEditing ? "cursor-pointer" : "cursor-not-allowed opacity-70"} text-xs"><input ${dis} type="checkbox" ${u.confirmed ? "checked" : ""} onchange="updateLocal(${idx}, 'confirmed', this.checked)" class="accent-orange-500 w-4 h-4" /><span>${u.confirmed ? "Terkonfirmasi" : "Belum"}</span></label></td>
+            <td class="p-3 text-center"><button ${dis} onclick="deleteLocal(${idx})" class="px-2.5 py-1 rounded bg-rose-500/20 border border-rose-400/40 text-rose-300 hover:bg-rose-500 hover:text-white text-xs disabled:opacity-40 disabled:pointer-events-none">Hapus</button></td>
           </tr>`;
       }).join("");
     };
 
-    window.updateLocal = function (idx, field, val) { allUsers[idx][field] = val; if (field === "postScore" || field === "confirmed") renderAdminTable(); };
+    window.updateLocal = function (idx, field, val) {
+      if (!isAdminEditing) return;
+      allUsers[idx][field] = val;
+      if (field === "postScore" || field === "confirmed") renderAdminTable();
+    };
+
     window.deleteLocal = function (idx) {
+      if (!isAdminEditing) return;
       const target = allUsers[idx];
       if (!confirm(`Hapus data peserta ${target.nama} (${target.nik})?`)) return;
+      if (target._docId) pendingDeletes.push(String(target._docId));
       pendingDeletes.push(String(target.nik));
       allUsers.splice(idx, 1);
       renderAdminTable();
-      showToast("Ditandai hapus. Klik 'Simpan Perubahan' untuk memperbarui Firebase.");
+      showToast("Ditandai hapus. Klik 'Simpan' untuk memperbarui Firebase.");
     };
 
     window.saveAdminChanges = async function () {
       try {
-        for (const nik of pendingDeletes) await deleteDoc(doc(db, COL_NAME, nik));
+        const uniqueDeletes = [...new Set(pendingDeletes.filter(Boolean))];
+        for (const docId of uniqueDeletes) await deleteDoc(doc(db, COL_NAME, docId));
         pendingDeletes = [];
+
         for (const u of allUsers) {
-          await setDoc(doc(db, COL_NAME, String(u.nik)), {
-            nik: String(u.nik), nama: u.nama || "", dept: u.dept || "",
+          const newNik = String(u.nik).trim();
+          const oldDocId = String(u._docId || newNik).trim();
+          await setDoc(doc(db, COL_NAME, newNik), {
+            nik: newNik, nama: u.nama || "", dept: u.dept || "",
             preScore: u.preScore ?? null, postScore: u.postScore ?? null,
+            preTestDate: toDateVal(u.preTestDate), postTestDate: toDateVal(u.postTestDate),
             confirmed: !!u.confirmed, updatedAt: new Date().toISOString()
           }, { merge: true });
+          if (oldDocId && oldDocId !== newNik) await deleteDoc(doc(db, COL_NAME, oldDocId));
+          u._docId = newNik;
         }
+        isAdminEditing = false;
+        syncEditBtn();
         showToast("Semua perubahan berhasil disimpan ke Firebase!");
         await loadAllUsers();
       } catch (e) { showToast("Gagal menyimpan perubahan: " + e.message); }
